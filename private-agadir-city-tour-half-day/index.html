@@ -797,15 +797,836 @@ margin-top:-100px
     </header>
 <p>      <!-- LEFT COLUMN --><br />
         <!-- GALLERY CAROUSEL --><br />
-          <button type="button" onclick="ilpMoveSlide(-1)">❮</button><br />
-          <button type="button" onclick="ilpMoveSlide(1)">❯</button><br />
-            <!-- REPLACE IMAGE URL LATER --><br />
-            <img decoding="async" src="../wp-content/uploads/2026/11/agadir-tours.jpg" alt="Agadir Oufella Kasbah and coastline"><br />
-            <!-- REPLACE IMAGE URL LATER --><br />
-            <img decoding="async" src="../wp-content/uploads/2026/11/agadir.jpg" alt="Mohamed V Mosque and Agadir landmarks"><br />
-            <!-- REPLACE IMAGE URL LATER --><br />
-            <img decoding="async" src="../wp-content/uploads/2026/11/guided-tour-agadir.jpg" alt="Souk El Had and traditional Moroccan culture"><br />
-        <!-- OVERVIEW --></p>
+          <div class="ilp-post-gallery" id="ilpGallery">
+          <button class="ilp-gal-btn prev" type="button" onclick="ilpMoveSlide(-1)">❮</button>
+          <button class="ilp-gal-btn next" type="button" onclick="ilpMoveSlide(1)">❯</button>
+
+          <div class="ilp-post-slide active"><img decoding="async" src="../wp-content/uploads/2026/11/agadir-tours.jpg" alt="Agadir Oufella Kasbah and coastline"></div><div class="ilp-post-slide"><img decoding="async" src="../wp-content/uploads/2026/11/agadir.jpg" alt="Mohamed V Mosque and Agadir landmarks"></div><div class="ilp-post-slide"><img decoding="async" src="../wp-content/uploads/2026/11/guided-tour-agadir.jpg" alt="Souk El Had and traditional Moroccan culture"></div>
+
+          <div class="ilp-gal-dots" id="ilpGalDots"></div>
+        </div>
+<script>
+/* GALLERY CAROUSEL */
+.ilp-post-gallery {
+  position: relative;
+  height: 430px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--dark);
+  margin-bottom: 28px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+}
+
+.ilp-post-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.ilp-post-slide.active {
+  opacity: 1;
+}
+
+.ilp-post-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ilp-gal-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(23, 26, 24, 0.65);
+  color: #ffffff;
+  border: none;
+  font-size: 18px;
+  padding: 11px 15px;
+  cursor: pointer;
+  z-index: 5;
+  border-radius: 4px;
+  transition: background 0.25s ease;
+}
+
+.ilp-gal-btn:hover {
+  background: var(--orange);
+}
+
+.ilp-gal-btn.prev { left: 14px; }
+.ilp-gal-btn.next { right: 14px; }
+
+.ilp-gal-dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 5;
+}
+
+.ilp-gal-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  border: none;
+  padding: 0;
+}
+
+.ilp-gal-dot.active {
+  background: var(--orange);
+  transform: scale(1.15);
+}
+
+/* CONTENT CARDS */
+.ilp-content-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 28px;
+  margin-bottom: 24px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+}
+
+.ilp-content-card h2 {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--text-main);
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #F5EFE6;
+}
+
+.ilp-content-card p {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text-muted);
+  margin: 0 0 14px;
+}
+
+.ilp-content-card p:last-child {
+  margin-bottom: 0;
+}
+
+/* LOGISTICS */
+.ilp-logistics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.ilp-log-box {
+  background: #F4F8FD;
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  color: var(--text-main);
+}
+
+.ilp-log-box strong {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--orange);
+  margin-bottom: 3px;
+}
+
+/* ITINERARY DAYS */
+.ilp-day-item {
+  border-left: 3px solid var(--orange);
+  background: #FAFBFD;
+  padding: 16px 18px;
+  border-radius: 0 6px 6px 0;
+  margin-bottom: 14px;
+}
+
+.ilp-day-item:last-child {
+  margin-bottom: 0;
+}
+
+.ilp-day-item h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--orange);
+  margin: 0 0 8px;
+}
+
+.ilp-day-item p {
+  font-size: 14.5px;
+  color: var(--text-main);
+  line-height: 1.7;
+  margin: 0 0 8px;
+}
+
+.ilp-day-note {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* INCLUDED / EXCLUDED / HIGHLIGHTS LISTS */
+.ilp-two-col-lists {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.ilp-subhead {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--dark);
+  margin: 0 0 12px;
+}
+
+.ilp-check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ilp-check-list li {
+  font-size: 14px;
+  color: var(--text-main);
+  line-height: 1.6;
+  margin-bottom: 9px;
+  position: relative;
+  padding-left: 22px;
+}
+
+.ilp-check-list.included li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #2e7d32;
+  font-weight: bold;
+}
+
+.ilp-check-list.excluded li::before {
+  content: "✕";
+  position: absolute;
+  left: 0;
+  color: #c62828;
+  font-weight: bold;
+}
+
+/* MAP */
+.ilp-post-map {
+  width: 100%;
+  height: 300px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #E0E7F0;
+}
+
+.ilp-post-map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* SIDEBAR PRICING CARD */
+.ilp-sidebar-card {
+  position: sticky;
+  top: 25px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 26px;
+  box-shadow: 0 12px 30px rgba(23, 26, 24, 0.08);
+}
+
+.ilp-price-banner {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #F5EFE6;
+}
+
+.ilp-price-banner .label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.ilp-price-banner .amount {
+  font-family: Georgia, serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--orange);
+}
+
+.ilp-price-banner .per {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.ilp-tariff-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+  border: 1px solid #E2EBF5;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.ilp-tariff-table th {
+  background: #F4F8FD;
+  color: var(--dark);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 9px 12px;
+  text-align: left;
+  border-bottom: 1px solid #E2EBF5;
+}
+
+.ilp-tariff-table td {
+  padding: 9px 12px;
+  font-size: 13.5px;
+  color: var(--text-main);
+  border-bottom: 1px solid #F5EFE6;
+}
+
+.ilp-tariff-table tr:last-child td {
+  border-bottom: none;
+}
+
+.ilp-tariff-table td.val {
+  text-align: right;
+  font-weight: 700;
+  color: var(--orange);
+  font-family: Georgia, serif;
+}
+
+.ilp-cancel-badge {
+  font-size: 12px;
+  color: #2e7d32;
+  background: #E8F5E9;
+  padding: 9px 12px;
+  border-radius: 4px;
+  margin-bottom: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.ilp-scroll-book-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 14px 18px;
+  background: var(--orange);
+  color: #ffffff !important;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  text-decoration: none !important;
+  border-radius: 5px;
+  transition: background 0.25s ease;
+  margin-bottom: 12px;
+}
+
+.ilp-scroll-book-btn:hover {
+  background: var(--orange-hover);
+}
+
+.ilp-wa-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #25D366;
+  background: #F2FBF5;
+  color: #128C7E !important;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none !important;
+  border-radius: 5px;
+  transition: all 0.25s ease;
+}
+
+.ilp-wa-btn:hover {
+  background: #25D366;
+  color: #ffffff !important;
+}
+
+/* =========================================================
+   FULL-WIDTH DARK RESERVATION REQUEST SECTION (BOTTOM)
+   ========================================================= */
+.ilp-reservation-section {
+  margin-top: 40px;
+  background: var(--dark);
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 58px 32px 66px;
+  text-align: center;
+  box-shadow: 0 18px 42px rgba(20, 23, 21, 0.22);
+  border-bottom: 4px solid var(--orange);
+}
+
+.ilp-res-eyebrow {
+  display: inline-block;
+  color: var(--orange);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.ilp-reservation-section h2 {
+  font-size: clamp(28px, 3.8vw, 40px);
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 auto 12px;
+  max-width: 720px;
+  line-height: 1.2;
+}
+
+.ilp-res-subtitle {
+  color: #D0D7DF;
+  font-size: 15px;
+  margin: 0 auto 34px;
+  max-width: 620px;
+  line-height: 1.6;
+}
+
+.ilp-res-card {
+  background: #FFFFFF;
+  max-width: 780px;
+  margin: 0 auto;
+  border-radius: 10px;
+  padding: 36px 36px 32px;
+  text-align: left;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.28);
+}
+
+.ilp-res-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 20px;
+}
+
+.ilp-res-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.ilp-res-field.full {
+  grid-column: 1 / -1;
+}
+
+.ilp-res-field label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: #1F2A37;
+  margin-bottom: 7px;
+}
+
+.ilp-res-field input,
+.ilp-res-field select,
+.ilp-res-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #DCE5F0;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text-main);
+  background: #FFFFFF;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ilp-res-field input:focus,
+.ilp-res-field select:focus,
+.ilp-res-field textarea:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(217, 120, 50, 0.12);
+}
+
+.ilp-res-submit {
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 15px 24px;
+  background: var(--orange);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  cursor: pointer;
+  margin-top: 4px;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+
+.ilp-res-submit:hover {
+  background: var(--orange-hover);
+  transform: translateY(-1px);
+}
+
+.ilp-form-status {
+  grid-column: 1 / -1;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-align: center;
+  margin-top: 4px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  .ilp-post-layout {
+    grid-template-columns: 1fr;
+  }
+  .ilp-sidebar-card {
+    position: static;
+  }
+  .ilp-post-gallery {
+    height: 320px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ilp-single-page {
+    padding: 30px 14px 60px !important;
+  }
+  .ilp-content-card {
+    padding: 20px 18px;
+  }
+  .ilp-logistics-grid,
+  .ilp-two-col-lists,
+  .ilp-res-grid {
+    grid-template-columns: 1fr;
+  }
+  .ilp-post-gallery {
+    height: 250px;
+  }
+  .ilp-reservation-section {
+    padding: 40px 18px 46px;
+  }
+  .ilp-res-card {
+    padding: 24px 18px;
+  }
+}
+</style>
+
+<div class="ilp-single-page">
+  <div class="ilp-single-wrap">
+
+    <!-- HEADER -->
+    <header class="ilp-post-header">
+      <span class="ilp-post-eyebrow">Anti Atlas Tours · Morocco</span>
+      <h1>Jebel Saghro &amp; Bab N’Ali Trek – 5 Days</h1>
+      <div class="ilp-post-meta">
+        <span>⏱ Duration: 5 Days</span>
+        <span>📍 Start &amp; End: Marrakech</span>
+        <span>⛰️ Max Altitude: 2,600 m</span>
+        <span>🗓️ Best Season: Sep – May</span>
+      </div>
+    </header>
+
+    <div class="ilp-post-layout">
+
+      <!-- LEFT COLUMN -->
+      <div class="ilp-post-main">
+
+        <!-- GALLERY CAROUSEL -->
+        <div class="ilp-post-gallery" id="ilpGallery">
+          <button class="ilp-gal-btn prev" type="button" onclick="ilpMoveSlide(-1)">❮</button>
+          <button class="ilp-gal-btn next" type="button" onclick="ilpMoveSlide(1)">❯</button>
+
+          <div class="ilp-post-slide active">
+            <img decoding="async" src="../wp-content/uploads/2026/11/bab-n-ali.jpg" alt="Jebel Saghro and Bab N'Ali rock formations">
+          </div>
+          <div class="ilp-post-slide">
+            <img decoding="async" src="../wp-content/uploads/2026/11/jbel-saghro.jpg" alt="Volcanic peaks of Jebel Saghro">
+          </div>
+          <div class="ilp-post-slide">
+            <img decoding="async" src="../wp-content/uploads/2026/11/jbel-saghro.webp" alt="Trekking trail across Jebel Saghro">
+          </div>
+
+          <div class="ilp-gal-dots" id="ilpGalDots"></div>
+        </div>
+
+        <!-- OVERVIEW -->
+        <section class="ilp-content-card">
+          <h2>Tour Overview</h2>
+          <p>
+            Discover the wild beauty of southern Morocco on this five-day trekking adventure through the spectacular Jebel Saghro Massif, a pre-Saharan mountain range located between the Valley of Roses and the Draa Valley. Known for its extraordinary volcanic landscapes, the Saghro region features vast rocky plateaus, dramatic cliffs, deep canyons, sharp peaks and impressive natural rock formations.
+          </p>
+          <p>
+            Along the way, discover the traditional lifestyle of the Aït Atta people, a semi-nomadic Amazigh community whose seasonal migration brings life to these remote mountains. From the Kouaouch summit to the remarkable rock formations of Bab N’Ali, this trek offers an unforgettable experience of Morocco's desert mountains. Best trekking season: September to May.
+          </p>
+
+          <div class="ilp-logistics-grid">
+            <div class="ilp-log-box">
+              <strong>Starting Point</strong>
+              Marrakech (Early morning)
+            </div>
+            <div class="ilp-log-box">
+              <strong>Ending Point</strong>
+              Marrakech (~6h return transfer)
+            </div>
+            <div class="ilp-log-box">
+              <strong>Max Summit</strong>
+              Kouaouch (2,600 m)
+            </div>
+            <div class="ilp-log-box">
+              <strong>Accommodation</strong>
+              1 Guesthouse &amp; 3 Nights Camping
+            </div>
+          </div>
+        </section>
+
+        <!-- HIGHLIGHTS -->
+        <section class="ilp-content-card">
+          <h2>Tour Highlights</h2>
+          <ul class="ilp-check-list included">
+            <li>Explore the spectacular landscapes of the Jebel Saghro Massif</li>
+            <li>Discover the impressive rock formations of Bab N’Ali</li>
+            <li>Climb Kouaouch Summit (2,600 m)</li>
+            <li>Walk across vast desert plateaus and deep mountain valleys</li>
+            <li>Discover the traditional lifestyle of the semi-nomadic Aït Atta people</li>
+            <li>Experience camping in the heart of the Moroccan pre-Sahara</li>
+            <li>Enjoy beautiful views of the High Atlas and southern Moroccan landscapes</li>
+          </ul>
+        </section>
+
+        <!-- DAY-BY-DAY ITINERARY -->
+        <section class="ilp-content-card">
+          <h2>Detailed Day-by-Day Itinerary</h2>
+
+          <div class="ilp-day-item">
+            <h3>Day 1: Marrakech – Tizi N’Tichka Pass – Ouarzazate – Valley of Roses – Tagdilt</h3>
+            <p>
+              We leave Marrakech early in the morning and drive towards Ouarzazate, crossing the spectacular Tizi N’Tichka Pass through the High Atlas Mountains. Along the way, we discover the beautiful landscapes of the Dadès Valley, famous for its traditional kasbahs and impressive scenery. We then continue south across a vast desert plateau towards Tagdilt village, where we spend the night in a traditional local guesthouse.
+            </p>
+            <div class="ilp-day-note">Transfer time: Approximately 6 hours | Accommodation: Local guesthouse (1,650 m)</div>
+          </div>
+
+          <div class="ilp-day-item">
+            <h3>Day 2: Tagdilt – Tizi N’Iferd Pass (2,400 m) – Iferd Plateau (2,250 m)</h3>
+            <p>
+              After breakfast, we meet our local muleteers and watch as they prepare and load the mules for the journey. We begin walking across a vast open plateau before climbing towards Tizi N’Iferd Pass (2,400 m), where we enjoy beautiful views of the Central High Atlas Mountains. We then descend towards the Iferd Plateau, a remote area frequently visited by the semi-nomadic Aït Atta people during their seasonal migrations. Our team sets up camp on the plateau, where we spend the night beneath the stars.
+            </p>
+            <div class="ilp-day-note">Walking time: Approximately 5 hours 30 minutes | Accommodation: Camping in tents (2,250 m)</div>
+          </div>
+
+          <div class="ilp-day-item">
+            <h3>Day 3: Almou N’Ouarg – Kouaouch Summit (2,600 m) – Tassegdilt – Igli (1,700 m)</h3>
+            <p>
+              Today's adventure takes us towards the summit of Kouaouch (2,600 m), offering magnificent views across the rugged landscapes of the Saghro Massif. The ascent follows a mountain trail and does not require technical climbing equipment. Our cook prepares a picnic lunch during the trek. After enjoying the summit scenery, we descend through the Tassegdilt area towards Igli village. We spend the night camping at approximately 1,700 metres.
+            </p>
+            <div class="ilp-day-note">Walking time: Approximately 5 hours 30 minutes | Accommodation: Camping in tents</div>
+          </div>
+
+          <div class="ilp-day-item">
+            <h3>Day 4: Igli – Tadaout N’Tablah – Bab N’Ali</h3>
+            <p>
+              We continue our trek across the impressive Tadaout N’Tablah Plateau, surrounded by spectacular rock formations and dramatic mountain scenery. We then reach the famous natural landmark of Bab N’Ali (1,416 m), one of the most remarkable sites in the Saghro region. Its two enormous sandstone rock towers form a spectacular natural gateway, rising above the surrounding landscape and creating an unforgettable sight. We set up camp near Bab N’Ali and spend the night beneath the stars.
+            </p>
+            <div class="ilp-day-note">Walking time: Approximately 5 hours | Accommodation: Camping in tents</div>
+          </div>
+
+          <div class="ilp-day-item">
+            <h3>Day 5: Bab N’Ali – Nkob – Agdez – Ouarzazate – Marrakech</h3>
+            <p>
+              After breakfast, we thank our local muleteer team and meet our driver for the return journey. We travel towards Nkob before continuing through the beautiful Draa Valley and the town of Agdez. We then cross the Tizi N’Tichka Pass once again, stopping for lunch after the mountain pass before continuing towards Marrakech.
+            </p>
+            <div class="ilp-day-note">Transfer time: Approximately 6 hours | End of the trek: Marrakech</div>
+          </div>
+        </section>
+
+        <!-- INCLUDED & EXCLUDED -->
+        <section class="ilp-content-card">
+          <h2>Included &amp; Not Included</h2>
+          <div class="ilp-two-col-lists">
+            <div>
+              <h3 class="ilp-subhead">✅ What's Included</h3>
+              <ul class="ilp-check-list included">
+                <li>Return road transfers between Marrakech and the trekking starting and finishing points</li>
+                <li>1 night in a traditional local guesthouse during the trek</li>
+                <li>Tents and sleeping mats during the trek</li>
+                <li>All meals during the trek</li>
+                <li>Services of local muleteers and their mules</li>
+                <li>Services of a cook</li>
+                <li>Services of a certified trekking guide</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="ilp-subhead">❌ What's Not Included</h3>
+              <ul class="ilp-check-list excluded">
+                <li>International return flights</li>
+                <li>Hotel accommodation and meals in Marrakech</li>
+                <li>Drinks and personal expenses</li>
+                <li>Travel and repatriation insurance</li>
+                <li>Tips for the local team, including the guide, muleteers and driver</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- MAP -->
+        <section class="ilp-content-card">
+          <h2>Route Map</h2>
+          <div class="ilp-post-map">
+            <iframe src="https://maps.google.com/maps?q=Bab%20N'Ali%20Jebel%20Saghro%20Morocco&t=&z=9&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- RIGHT SIDEBAR: TARIFF & QUICK ACTION -->
+      <aside class="ilp-sidebar-card">
+        <div class="ilp-price-banner">
+          <div>
+            <span class="label">Price From</span>
+            <div class="per">per person (4+ pax)</div>
+          </div>
+          <div class="amount">€450</div>
+        </div>
+
+        <table class="ilp-tariff-table">
+          <thead>
+            <tr>
+              <th>Group Size</th>
+              <th style="text-align:right">Price / Person</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>2 people</td><td class="val">€540</td></tr>
+            <tr><td>3 people</td><td class="val">€490</td></tr>
+            <tr><td>4 people or more</td><td class="val">€450</td></tr>
+          </tbody>
+        </table>
+
+        <div class="ilp-cancel-badge">
+          🛡️ Free cancellation up to 48 hours before pickup.
+        </div>
+
+        <a href="#ilp-reservation-section" class="ilp-scroll-book-btn">
+          Book This Tour ↓
+        </a>
+
+        <a href="https://wa.me/212697422021?text=Hello%2C%20I%20would%20like%20to%20book%20the%20Jebel%20Saghro%20%26%20Bab%20N%27Ali%20Trek%20(5%20Days)." target="_blank" rel="noopener noreferrer" class="ilp-wa-btn">
+          💬 Book via WhatsApp
+        </a>
+      </aside>
+
+    </div>
+
+    <!-- FULL-WIDTH DARK RESERVATION REQUEST SECTION -->
+    <section class="ilp-reservation-section" id="ilp-reservation-section">
+      <span class="ilp-res-eyebrow">Reservation Request</span>
+      <h2>Book Jebel Saghro &amp; Bab N’Ali Trek – 5 Days</h2>
+      <p class="ilp-res-subtitle">
+        Complete the form below to send your reservation request directly to our team.
+      </p>
+
+      <div class="ilp-res-card">
+        <form class="ilp-res-grid" id="ilpBookingForm">
+          <input type="hidden" name="access_key" value="93bf7286-82ab-486d-ba01-f926bdcf2d8d">
+          <input type="hidden" name="subject" value="New Booking Inquiry: Jebel Saghro & Bab N’Ali Trek – 5 Days">
+          <input type="hidden" name="tour" value="Jebel Saghro & Bab N’Ali Trek – 5 Days">
+
+          <div class="ilp-res-field">
+            <label for="ilp-name">Full Name *</label>
+            <input type="text" id="ilp-name" name="name" placeholder="Your full name" required>
+          </div>
+
+          <div class="ilp-res-field">
+            <label for="ilp-email">Email Address *</label>
+            <input type="email" id="ilp-email" name="email" placeholder="you@example.com" required>
+          </div>
+
+          <div class="ilp-res-field">
+            <label for="ilp-phone">Phone / WhatsApp *</label>
+            <input type="tel" id="ilp-phone" name="phone" placeholder="+212 600 000 000" required>
+          </div>
+
+          <div class="ilp-res-field">
+            <label for="ilp-date">Preferred Start Date *</label>
+            <input type="date" id="ilp-date" name="start_date" required>
+          </div>
+
+          <div class="ilp-res-field">
+            <label for="ilp-guests">Group Size *</label>
+            <select id="ilp-guests" name="travelers" required>
+              <option value="2 people — €540/pp">2 people — €540/pp</option>
+              <option value="3 people — €490/pp">3 people — €490/pp</option>
+              <option value="4+ people — €450/pp" selected>4+ people — €450/pp</option>
+              <option value="1 person — Custom quote">1 person — Custom quote</option>
+            </select>
+          </div>
+
+          <div class="ilp-res-field">
+            <label for="ilp-pickup">Pickup Hotel / Riad in Marrakech</label>
+            <input type="text" id="ilp-pickup" name="pickup_location" placeholder="Hotel name or Marrakech Airport">
+          </div>
+
+          <div class="ilp-res-field full">
+            <label for="ilp-msg">Special Requests / Notes</label>
+            <textarea id="ilp-msg" name="message" rows="4" placeholder="Flight arrival time, dietary needs, or special requests..."></textarea>
+          </div>
+
+          <button type="submit" class="ilp-res-submit" id="ilpSubmitBtn">Send Reservation Request</button>
+          <div class="ilp-form-status" id="ilpFormStatus"></div>
+        </form>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+/* GALLERY CAROUSEL */
+let ilpSlideIndex = 0;
+const ilpSlides = document.querySelectorAll('#ilpGallery .ilp-post-slide');
+const ilpDotsWrap = document.getElementById('ilpGalDots');
+
+if (ilpSlides.length > 0 && ilpDotsWrap) {
+  ilpSlides.forEach(function (_, idx) {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'ilp-gal-dot' + (idx === 0 ? ' active' : '');
+    dot.addEventListener('click', function () { ilpGoToSlide(idx); });
+    ilpDotsWrap.appendChild(dot);
+  });
+}
+
+function ilpGoToSlide(n) {
+  const dots = document.querySelectorAll('#ilpGalDots .ilp-gal-dot');
+  ilpSlides[ilpSlideIndex].classList.remove('active');
+  if (dots[ilpSlideIndex]) dots[ilpSlideIndex].classList.remove('active');
+  ilpSlideIndex = (n + ilpSlides.length) % ilpSlides.length;
+  ilpSlides[ilpSlideIndex].classList.add('active');
+  if (dots[ilpSlideIndex]) dots[ilpSlideIndex].classList.add('active');
+}
+
+function ilpMoveSlide(dir) {
+  ilpGoToSlide(ilpSlideIndex + dir);
+}
+</script><!-- OVERVIEW --></p>
 <section>
 <h2>Excursion Overview</h2>
 <p>
