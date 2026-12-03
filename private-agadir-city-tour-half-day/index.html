@@ -996,8 +996,50 @@ function ilpMoveSlide(dir) {
             <input type="text" id="ilp-pickup" name="pickup_location" placeholder="Hotel name or riad in Agadir"><br />
             <label for="ilp-msg">Special Requests / Notes</label><br />
             <textarea id="ilp-msg" name="message" rows="4" placeholder="Preferred morning/afternoon time, language, or any special requests..."></textarea><br />
-          <button type="submit" id="ilpSubmitBtn">Send Reservation Request</button><br />
+          <button type="submit" id="ilpSubmitBtn">Send Reservation Request</button>
+          <div class="ilp-form-status" id="ilpFormStatus"></div><br />
         </form>
+<script>
+/* WEB3FORMS AJAX SUBMISSION */
+const ilpForm = document.getElementById('ilpBookingForm');
+const ilpStatus = document.getElementById('ilpFormStatus');
+const ilpBtn = document.getElementById('ilpSubmitBtn');
+
+if (ilpForm) {
+  ilpForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    ilpBtn.disabled = true;
+    ilpBtn.textContent = 'Sending...';
+    ilpStatus.textContent = '';
+
+    const formData = new FormData(ilpForm);
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData
+      });
+      const result = await response.json();
+
+      if (result.success) {
+        ilpStatus.style.color = '#2e7d32';
+        ilpStatus.textContent = '✓ Thank you! Your reservation request has been sent.';
+        ilpForm.reset();
+      } else {
+        ilpStatus.style.color = '#c62828';
+        ilpStatus.textContent = 'Something went wrong. Please try WhatsApp instead.';
+      }
+    } catch (err) {
+      ilpStatus.style.color = '#c62828';
+      ilpStatus.textContent = 'Network error. Please contact us via WhatsApp.';
+    }
+
+    ilpBtn.disabled = false;
+    ilpBtn.textContent = 'Send Reservation Request';
+  });
+}
+</script>
+
 </section>
 </div><!-- .inner-wrapper --></div><!-- .container --></div><!-- #content -->
 	<footer id="colophon" class="site-footer close-sticky " role="contentinfo"><div class="container">    

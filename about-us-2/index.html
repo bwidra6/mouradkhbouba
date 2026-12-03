@@ -824,8 +824,50 @@ a.ilp-contact-row:hover {
             <input type="tel" id="ilp-about-phone" name="phone" placeholder="+212 600 000 000"><br />
             <label for="ilp-about-msg">Your Message *</label><br />
             <textarea id="ilp-about-msg" name="message" rows="5" placeholder="Tell us about your travel dates, group size, and desired destinations..." required></textarea><br />
-          <button type="submit" id="ilpAboutSubmitBtn">Send Message</button><br />
+          <button type="submit" id="ilpAboutSubmitBtn">Send Message</button>
+          <div class="ilp-form-status" id="ilpAboutFormStatus"></div><br />
         </form>
+<script>
+/* WEB3FORMS AJAX SUBMISSION */
+const ilpAboutForm = document.getElementById('ilpAboutContactForm');
+const ilpAboutStatus = document.getElementById('ilpAboutFormStatus');
+const ilpAboutBtn = document.getElementById('ilpAboutSubmitBtn');
+
+if (ilpAboutForm) {
+  ilpAboutForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    ilpAboutBtn.disabled = true;
+    ilpAboutBtn.textContent = 'Sending...';
+    ilpAboutStatus.textContent = '';
+
+    const formData = new FormData(ilpAboutForm);
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData
+      });
+      const result = await response.json();
+
+      if (result.success) {
+        ilpAboutStatus.style.color = '#2e7d32';
+        ilpAboutStatus.textContent = '✓ Thank you! Your message has been sent.';
+        ilpAboutForm.reset();
+      } else {
+        ilpAboutStatus.style.color = '#c62828';
+        ilpAboutStatus.textContent = 'Something went wrong. Please try WhatsApp instead.';
+      }
+    } catch (err) {
+      ilpAboutStatus.style.color = '#c62828';
+      ilpAboutStatus.textContent = 'Network error. Please contact us via WhatsApp.';
+    }
+
+    ilpAboutBtn.disabled = false;
+    ilpAboutBtn.textContent = 'Send Message';
+  });
+}
+</script>
+
 </section>
 </div><!-- .inner-wrapper --></div><!-- .container --></div><!-- #content -->
 	<footer id="colophon" class="site-footer close-sticky " role="contentinfo"><div class="container">    
