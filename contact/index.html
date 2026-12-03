@@ -538,52 +538,57 @@ margin-top:-100px
   }
 }
 </style>
-<p>    <!-- HEADER --></p>
-<header>
-      I Love Travelling · Morocco</p>
-<h1>Contact Us</h1>
-<p>
-        Have a question about a tour, custom itinerary, or private transfer in Morocco? Send us a message and our team will reply promptly.
-      </p>
-</header>
-<p>    <!-- CONTENT GRID --><br />
-      <!-- LEFT INFO --></p>
-<aside>
-<h2>Get in Touch</h2>
-<p>
-          Reach out directly by phone, WhatsApp, or email. We are available every day to assist with your travel plans.
-        </p>
-<p>            Location<br />
-            Marrakech, Morocco<br />
-            Phone / WhatsApp<br />
-              <a href="tel:+212697422021">+212 697 422 021</a><br />
-            Email<br />
-              <a href="mailto:allalibadr414@gmail.com">allalibadr414@gmail.com</a><br />
-            Support Hours<br />
-            Daily, 24/7 Assistance<br />
-        <a href="https://wa.me/212697422021?text=Hello%2C%20I%20would%20like%20more%20information%20about%20your%20Morocco%20tours." target="_blank"><br />
-          Message on WhatsApp<br />
-        </a><br />
-          <iframe src="https://maps.google.com/maps?q=Marrakech%20Morocco&#038;t=&#038;z=12&#038;ie=UTF8&#038;iwloc=&#038;output=embed" loading="lazy"></iframe><br />
+<div class="ilp-ct-page">
+  <div class="ilp-ct-wrap">
+    <header class="ilp-ct-intro">
+      <span class="ilp-ct-eyebrow">I Love Travelling · Morocco</span>
+      <h1>Contact Us</h1>
+      <p>Have a question about a tour, custom itinerary, or private transfer in Morocco? Send us a message and our team will reply promptly.</p>
+      <div class="ilp-ct-divider"></div>
+    </header>
+    <div class="ilp-ct-grid">
+      <aside class="ilp-ct-info-card">
+        <h2>Get in Touch</h2>
+        <p class="ilp-ct-info-sub">Reach out directly by phone, WhatsApp, or email. We are available every day to assist with your travel plans.</p>
+        <div class="ilp-ct-info-list">
+          <div class="ilp-ct-info-item"><span class="ilp-ct-info-label">Location</span><span class="ilp-ct-info-val">Marrakech, Morocco</span></div>
+          <div class="ilp-ct-info-item"><span class="ilp-ct-info-label">Phone / WhatsApp</span><span class="ilp-ct-info-val"><a href="tel:+212697422021">+212 697 422 021</a></span></div>
+          <div class="ilp-ct-info-item"><span class="ilp-ct-info-label">Email</span><span class="ilp-ct-info-val"><a href="mailto:allalibadr414@gmail.com">allalibadr414@gmail.com</a></span></div>
+          <div class="ilp-ct-info-item"><span class="ilp-ct-info-label">Support Hours</span><span class="ilp-ct-info-val">Daily, 24/7 Assistance</span></div>
+        </div>
+        <a class="ilp-ct-wa-btn" href="https://wa.me/212697422021?text=Hello%2C%20I%20would%20like%20more%20information%20about%20your%20Morocco%20tours." target="_blank">Message on WhatsApp</a>
+        <div class="ilp-ct-map"><iframe src="https://maps.google.com/maps?q=Marrakech%20Morocco&amp;t=&amp;z=12&amp;ie=UTF8&amp;iwloc=&amp;output=embed" loading="lazy"></iframe></div>
       </aside>
-<p>      <!-- RIGHT FORM --></p>
-<h2>Send Us a Message</h2>
-<p>
-          Fill in the form below and we will get back to you as soon as possible.
-        </p>
-<form id="ilp-contact-form" onsubmit="return ilpSubmitContact(event);">
-              <label for="ct-name">Full Name *</label><br />
-              <input type="text" id="ct-name" name="name" placeholder="Your full name" required><br />
-              <label for="ct-email">Email Address *</label><br />
-              <input type="email" id="ct-email" name="email" placeholder="you@example.com" required><br />
-              <label for="ct-phone">Phone / WhatsApp</label><br />
-              <input type="tel" id="ct-phone" name="phone" placeholder="+212 600 000 000"><br />
-              <label for="ct-subject">Subject *</label><br />
-              <select id="ct-subject" name="subject" required><option value="General Inquiry">General Inquiry</option><option value="Tour Information">Tour Information</option><option value="Custom Private Tour">Custom Private Tour</option><option value="Group Booking">Group Booking</option><option value="Airport Transfer">Airport Transfer</option></select><br />
-              <label for="ct-message">Message *</label><br />
-              <textarea id="ct-message" name="message" rows="6" placeholder="Tell us about your travel dates, number of travelers, or any questions..." required></textarea><br />
-          <button type="submit" id="ct-submit-btn">Send Message</button><br />
+      <div class="ilp-ct-form-card">
+        <h2>Send Us a Message</h2>
+        <p class="ilp-ct-form-lead">Fill in the form below and we will get back to you as soon as possible.</p>
+        <form id="ilp-contact-form" onsubmit="return ilpSubmitContact(event);">
+          <div class="ilp-ct-form-grid">
+            <div class="ilp-ct-field"><label for="ct-name">Full Name *</label><input type="text" id="ct-name" name="name" placeholder="Your full name" required></div>
+            <div class="ilp-ct-field"><label for="ct-email">Email Address *</label><input type="email" id="ct-email" name="email" placeholder="you@example.com" required></div>
+            <div class="ilp-ct-field"><label for="ct-phone">Phone / WhatsApp</label><input type="tel" id="ct-phone" name="phone" placeholder="+212 600 000 000"></div>
+            <div class="ilp-ct-field full"><label for="ct-subject">Subject *</label><select id="ct-subject" name="subject" required><option value="General Inquiry">General Inquiry</option><option value="Tour Information">Tour Information</option><option value="Custom Private Tour">Custom Private Tour</option><option value="Group Booking">Group Booking</option><option value="Airport Transfer">Airport Transfer</option></select></div>
+            <div class="ilp-ct-field full"><label for="ct-message">Message *</label><textarea id="ct-message" name="message" rows="6" placeholder="Tell us about your travel dates, number of travelers, or any questions..." required></textarea></div>
+          </div>
+          <button type="submit" class="ilp-ct-submit" id="ct-submit-btn">Send Message</button>
+          <p class="ilp-ct-status" id="ilp-ct-status"></p>
         </form>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function ilpSubmitContact(e) {
+  e.preventDefault();
+  var s = document.getElementById('ilp-ct-status');
+  s.style.display = 'block';
+  s.style.background = '#FFF4E0';
+  s.style.color = '#7A5A00';
+  s.style.border = '1px solid #E8DFD1';
+  s.textContent = 'Thank you! The contact form is being connected — for the fastest reply, please message us on WhatsApp (+212 697 422 021) or email allalibadr414@gmail.com.';
+  return false;
+}
+</script>
 </div><!-- .inner-wrapper --></div><!-- .container --></div><!-- #content -->
 	<footer id="colophon" class="site-footer close-sticky " role="contentinfo"><div class="container">    
 		<div class="colophon-inner">

@@ -5084,7 +5084,7 @@ html, body { overflow-x: hidden; }
 
 /* Page fixes (2026-12-03): About media height, contact layout, tour mobile */
 .ilp-showcase-frame { height: 420px !important; }
-.ilp-showcase-frame video { object-fit: cover !important; }
+.ilp-showcase-frame video { object-fit: contain !important; }
 @media (max-width: 640px) {
   .ilp-showcase-frame { height: 320px !important; }
   .ilp-founder-img-box { height: 360px !important; }
@@ -5102,3 +5102,7 @@ html, body { overflow-x: hidden; }
   .ilp-price-banner { flex-wrap: wrap; gap: 8px; }
   .ilp-post-meta { gap: 8px; }
 }
+
+/* About portrait photo: show the whole 3:4 photo, not a crop */
+.ilp-portrait-frame { max-width: 520px !important; height: auto !important; margin: 0 auto 24px !important; }
+.ilp-portrait-frame img { height: auto !important; width: 100% !important; object-fit: contain !important; }
