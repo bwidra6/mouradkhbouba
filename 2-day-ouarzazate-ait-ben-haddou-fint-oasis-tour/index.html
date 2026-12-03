@@ -179,6 +179,27 @@ margin-top:-100px
 
 }
 </style>
+
+<style>
+/* Premium typography — Playfair Display headings + Jost body (2026-12-03) */
+body, body p, body li, body td, body th, body input, body select, body textarea, body button, body a {
+  font-family: 'Jost', 'Lexend', sans-serif !important;
+}
+body h1, body h2, body h3, body h4, body h5, body h6 {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif !important;
+}
+.ilp-content-section { max-width: 760px; margin: 0 auto 42px; padding: 0 20px; text-align: left; }
+.ilp-content-section h2 { font-size: clamp(26px, 3.4vw, 34px); font-weight: 700; color: #141715; margin: 0 0 16px; line-height: 1.25; }
+.ilp-content-section h3 { font-size: clamp(20px, 2.6vw, 24px); font-weight: 700; color: #141715; margin: 26px 0 10px; line-height: 1.3; }
+.ilp-content-section p, .ilp-content-section li { font-size: 17px; line-height: 1.8; color: #1F2A37; margin: 0 0 14px; }
+.ilp-content-section ul, .ilp-content-section ol { margin: 0 0 16px; padding-left: 22px; }
+.ilp-day-label { font-size: 12px !important; font-weight: 700 !important; text-transform: uppercase; letter-spacing: 2.5px; color: #C9A227 !important; margin: 0 0 6px !important; }
+@media (max-width: 640px) {
+  .ilp-content-section { padding: 0 18px; }
+  .ilp-content-section p, .ilp-content-section li { font-size: 16px; line-height: 1.75; }
+}
+</style>
+
 </head>
 
 <body class="wp-singular post-template post-template-elementor_header_footer single single-post postid-927 single-format-standard wp-custom-logo wp-embed-responsive wp-theme-tour-travel-package ally-default global-layout-right-sidebar slider-disabled elementor-default elementor-template-full-width elementor-kit-16 elementor-page elementor-page-927">
@@ -885,7 +906,7 @@ margin-top:-100px
     <!-- MAIN LAYOUT --><br />
       <!-- LEFT COLUMN --><br />
         <!-- OVERVIEW --></p>
-<section>
+<section class="ilp-content-section"
 <h2>Tour Overview</h2>
 <p>
             Discover the beauty and history of southern Morocco on this 2-day tour from Marrakech to Ouarzazate. Cross the spectacular High Atlas Mountains, explore the historic Kasbah of Telouet and visit the UNESCO-listed Ksar of Aït Ben Haddou. Continue to Ouarzazate, known as the gateway to the Sahara and an important destination for international film productions. Explore the famous Taourirt Kasbah, discover the region&#8217;s cinematic heritage and enjoy the peaceful atmosphere of Fint Oasis, with its palm groves and traditional Berber villages.
@@ -900,9 +921,9 @@ margin-top:-100px
               Hotel or Riad · Dinner &amp; Breakfast<br />
         </section>
 <p>        <!-- ITINERARY --></p>
-<section>
+<section class="ilp-content-section"
 <h2>Day-by-Day Itinerary</h2>
-<p>            Day 1</p>
+<p class="ilp-day-label">Day 1</p>
 <h3>Marrakech – Tizi n&#8217;Tichka – Telouet Kasbah – Aït Ben Haddou</h3>
 <p>
               Departure in the morning from your hotel in Marrakech in a comfortable, air-conditioned vehicle. Travel across the spectacular High Atlas Mountains via the winding Tizi n&#8217;Tichka Pass, enjoying panoramic views of mountain peaks and traditional villages along the way. Continue to the historic Telouet Kasbah, the former residence of the powerful Glaoui family, who once ruled the region. Enjoy some time to discover this remarkable historical site before having lunch at your own expense. Afterwards, follow the historic Telouet route through the beautiful Ounila Valley, known for its colourful landscapes, traditional villages and olive groves. Arrive at Aït Ben Haddou, a spectacular fortified village and UNESCO World Heritage Site. Explore its traditional earthen architecture and enjoy a beautiful sunset from the upper part of the ksar.
@@ -916,7 +937,7 @@ margin-top:-100px
 <p>            Meals: Breakfast | Return: Marrakech<br />
         </section>
 <p>        <!-- HIGHLIGHTS --></p>
-<section>
+<section class="ilp-content-section"
 <h2>Tour Highlights</h2>
 <ul>
 <li>Cross the High Atlas Mountains via the winding Tizi n&#8217;Tichka Pass</li>
@@ -927,7 +948,7 @@ margin-top:-100px
 </ul>
 </section>
 <p>        <!-- INCLUDED & EXCLUDED --></p>
-<section>
+<section class="ilp-content-section"
 <h2>What&#8217;s Included &amp; Excluded</h2>
 <h3>Included</h3>
 <ul>

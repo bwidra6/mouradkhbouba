@@ -179,6 +179,27 @@ margin-top:-100px
 
 }
 </style>
+
+<style>
+/* Premium typography — Playfair Display headings + Jost body (2026-12-03) */
+body, body p, body li, body td, body th, body input, body select, body textarea, body button, body a {
+  font-family: 'Jost', 'Lexend', sans-serif !important;
+}
+body h1, body h2, body h3, body h4, body h5, body h6 {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif !important;
+}
+.ilp-content-section { max-width: 760px; margin: 0 auto 42px; padding: 0 20px; text-align: left; }
+.ilp-content-section h2 { font-size: clamp(26px, 3.4vw, 34px); font-weight: 700; color: #141715; margin: 0 0 16px; line-height: 1.25; }
+.ilp-content-section h3 { font-size: clamp(20px, 2.6vw, 24px); font-weight: 700; color: #141715; margin: 26px 0 10px; line-height: 1.3; }
+.ilp-content-section p, .ilp-content-section li { font-size: 17px; line-height: 1.8; color: #1F2A37; margin: 0 0 14px; }
+.ilp-content-section ul, .ilp-content-section ol { margin: 0 0 16px; padding-left: 22px; }
+.ilp-day-label { font-size: 12px !important; font-weight: 700 !important; text-transform: uppercase; letter-spacing: 2.5px; color: #C9A227 !important; margin: 0 0 6px !important; }
+@media (max-width: 640px) {
+  .ilp-content-section { padding: 0 18px; }
+  .ilp-content-section p, .ilp-content-section li { font-size: 16px; line-height: 1.75; }
+}
+</style>
+
 </head>
 
 <body class="wp-singular post-template post-template-elementor_header_footer single single-post postid-995 single-format-standard wp-custom-logo wp-embed-responsive wp-theme-tour-travel-package ally-default global-layout-right-sidebar slider-disabled elementor-default elementor-template-full-width elementor-kit-16 elementor-page elementor-page-995">
@@ -864,7 +885,7 @@ margin-top:-100px
     <!-- MAIN LAYOUT --><br />
       <!-- LEFT COLUMN --><br />
         <!-- OVERVIEW --></p>
-<section>
+<section class="ilp-content-section"
 <h2>Tour Overview</h2>
 <p>
             A gentle 4-day immersion into Berber village culture, peaceful apple orchards, high pastoral fields, and historical valley landmarks.
@@ -879,31 +900,31 @@ margin-top:-100px
               Evening to Marrakech<br />
         </section>
 <p>        <!-- ITINERARY --></p>
-<section>
+<section class="ilp-content-section"
 <h2>Day-by-Day Itinerary</h2>
-<p>            Day 1</p>
+<p class="ilp-day-label">Day 1</p>
 <h3>Marrakech – Azilal – Aït Bougmez (Timit)</h3>
 <p>
               Drive from Marrakech through scenic Atlas roads. Arrive in Timit village, meet your host family, and enjoy an evening stroll through local fields.
             </p>
-<p>            Day 2</p>
+<p class="ilp-day-label">Day 2</p>
 <h3>Timit – Sidi Moussa Granary – Aït Imi</h3>
 <p>
               Hike up to the hilltop Sidi Moussa granary for panoramic valley views. Continue walking to Aït Imi to observe traditional irrigation canals and architecture.
             </p>
-<p>            Day 3</p>
+<p class="ilp-day-label">Day 3</p>
 <h3>Aït Imi – Dinosaur Footprints – Tabant</h3>
 <p>
               Walk across apple orchards to inspect prehistoric dinosaur footprints preserved in rock, continuing to the lively central market village of Tabant.
             </p>
-<p>            Day 4</p>
+<p class="ilp-day-label">Day 4</p>
 <h3>Aït Bougmez – Ouzoud Waterfalls – Marrakech</h3>
 <p>
               Enjoy a final morning tea in the valley before transferring back toward Marrakech, with a scenic lunch stop near Ouzoud Waterfalls.
             </p>
 </section>
 <p>        <!-- INCLUDED & EXCLUDED --></p>
-<section>
+<section class="ilp-content-section"
 <h2>What&#8217;s Included &amp; Excluded</h2>
 <h3>Included</h3>
 <ul>
