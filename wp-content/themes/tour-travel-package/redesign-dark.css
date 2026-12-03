@@ -2141,3 +2141,123 @@ h2.entry-title a:hover {
    - .ilp-form-status success/error colours are set by JS
      inline and keep their meaning.
    ========================================================= */
+
+/* =========================================================
+   V2 FIXES — 2026-12-03 (pilot visual check, 3 pages)
+   ========================================================= */
+
+/* A. Intro button — gold fill (v1 set dark text but no background). */
+.ilp-home .ilp-intro-button {
+  background: #C9A227 !important;
+  color: #141715 !important;
+}
+.ilp-home .ilp-intro-button:hover {
+  background: #E3C565 !important;
+  color: #141715 !important;
+}
+
+/* B. Trust icons — gold glyph on a dark gold-tinted tile.
+   (v1's broad ".ilp-trust-item span" rule also hit the icon span,
+   turning its SVG stroke light-on-cream = invisible.) */
+.ilp-home .ilp-trust-item .ilp-trust-icon {
+  background: rgba(201, 162, 39, 0.14) !important;
+  border-color: rgba(201, 162, 39, 0.35) !important;
+  color: #C9A227 !important;
+}
+
+/* C. City Excursions cards — dark body + light title/text.
+   (v1 styled only the outer card; the inner .ilp-exc-body stayed
+   white, and the title is an h3, not .ilp-exc-title.) */
+.ilp-home .ilp-exc-body {
+  background: #161816 !important;
+}
+.ilp-home .ilp-exc-body h3 {
+  color: #FFFFFF !important;
+}
+.ilp-home .ilp-exc-body p {
+  color: rgba(237, 237, 230, 0.72) !important;
+}
+
+/* D. Tours index — card titles are LINKS (h3 a), and the section
+   headings are plain h2s directly under .ilp-tours-index. */
+.ilp-tours-index .ilp-tour-card h3 a {
+  color: #FFFFFF !important;
+}
+.ilp-tours-index .ilp-tour-card h3 a:hover {
+  color: #E3C565 !important;
+}
+.ilp-tours-index h2 {
+  color: #FFFFFF !important;
+}
+.ilp-single-page .ilp-related-grid .ilp-tour-card h3 a {
+  color: #FFFFFF !important;
+}
+.ilp-single-page .ilp-related-grid .ilp-tour-card h3 a:hover {
+  color: #E3C565 !important;
+}
+
+/* E. Booking-form fields — full width (inputs were browser-default ~190px). */
+.ilp-res-field input,
+.ilp-res-field select,
+.ilp-res-field textarea {
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* F. Intro map image — dark frame so the white map reads as a card. */
+.ilp-home .ilp-intro-image {
+  background: #161816 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 18px !important;
+}
+.ilp-home .ilp-intro-image img {
+  border-radius: 12px !important;
+}
+
+/* G. Video hero (outside .ilp-home) — headline over the video.
+   The hero's h1/p/span were empty; the h1 also had
+   mix-blend-mode: difference, which inverts it over the video. */
+.ilt-single-video .ilt-video-content h1 {
+  color: #FFFFFF !important;
+  font-size: clamp(38px, 5vw, 64px) !important;
+  mix-blend-mode: normal !important;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.85) !important;
+}
+.ilt-single-video .ilt-video-content p {
+  color: #E3C565 !important;
+}
+.ilt-single-video .ilt-video-content span {
+  color: rgba(237, 237, 230, 0.9) !important;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8) !important;
+}
+.ilt-single-video .ilt-video-btn {
+  display: inline-block !important;
+  margin-top: 6px !important;
+  padding: 15px 32px !important;
+  background: #C9A227 !important;
+  color: #141715 !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1.8px !important;
+  text-decoration: none !important;
+  border-radius: 4px !important;
+}
+.ilt-single-video .ilt-video-btn:hover {
+  background: #E3C565 !important;
+  color: #141715 !important;
+}
+
+/* H. Tours-index card thumbnails (added 2026-12-03). */
+.ilp-tours-index .ilp-tour-thumb {
+  display: block !important;
+  margin: -22px -22px 16px !important;
+  border-radius: 14px 14px 0 0 !important;
+  overflow: hidden !important;
+}
+.ilp-tours-index .ilp-tour-thumb img {
+  display: block !important;
+  width: 100% !important;
+  height: 180px !important;
+  object-fit: cover !important;
+}
