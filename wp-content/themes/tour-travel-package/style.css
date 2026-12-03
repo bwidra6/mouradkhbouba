@@ -5081,3 +5081,24 @@ html, body { overflow-x: hidden; }
 #colophon { background: #141715 !important; }
 .header-button, .header-button a { color: #141715 !important; }
 .site-header.fixed #main-nav a { color: #141715 !important; }
+
+/* Page fixes (2026-12-03): About media height, contact layout, tour mobile */
+.ilp-showcase-frame { height: 420px !important; }
+.ilp-showcase-frame video { object-fit: cover !important; }
+@media (max-width: 640px) {
+  .ilp-showcase-frame { height: 320px !important; }
+  .ilp-founder-img-box { height: 360px !important; }
+  .ilp-ct-map { height: 260px !important; }
+  .ilp-ct-form-card, .ilp-ct-info-card { padding: 24px 18px !important; }
+}
+@media (max-width: 920px) {
+  .ilp-ct-grid { grid-template-columns: 1fr !important; }
+}
+.ilp-ct-map { height: 260px !important; }
+.ilp-ct-field input, .ilp-ct-field select, .ilp-ct-field textarea { font-size: 16px !important; }
+@media (max-width: 768px) {
+  .ilp-res-grid { grid-template-columns: 1fr !important; }
+  .ilp-tariff-table { display: block !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
+  .ilp-price-banner { flex-wrap: wrap; gap: 8px; }
+  .ilp-post-meta { gap: 8px; }
+}
