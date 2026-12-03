@@ -1025,10 +1025,36 @@ margin-top:-100px
         </section>
 
         <!-- MAP -->
-        <section class="ilp-content-card">
+        
+<style>
+/* Price table + route map + sidebar restyle (2026-12-03) */
+.ilp-price-table-wrap { border: 1px solid #E8DFD1; border-radius: 10px; overflow: hidden; box-shadow: 0 8px 24px rgba(20, 23, 21, 0.10); margin: 0 0 18px; }
+.ilp-price-table { width: 100%; border-collapse: collapse; background: #FFFFFF; }
+.ilp-price-table th { background: #141715; color: #FFFFFF; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; padding: 12px 14px; text-align: left; }
+.ilp-price-table th:last-child { color: #C9A227; text-align: right; }
+.ilp-price-table td { padding: 12px 14px; font-size: 15px; color: #1F2A37; border-bottom: 1px solid #EFE9DC; }
+.ilp-price-table tbody tr:nth-child(even) td { background: #FAF6EF; }
+.ilp-price-table tbody tr:last-child td { border-bottom: none; }
+.ilp-price-table td.price { font-weight: 700; color: #A67C00; text-align: right; white-space: nowrap; }
+.ilp-starting-from { background: #FAF6EF; border: 1px solid #E8DFD1; border-left: 4px solid #C9A227; border-radius: 8px; padding: 14px 16px; margin: 0 0 16px; }
+.ilp-starting-from span { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #6B7280; margin-bottom: 4px; }
+.ilp-starting-from strong { font-size: 24px; color: #141715; }
+.ilp-starting-from small { font-size: 14px; color: #6B7280; font-weight: 400; }
+.ilp-route-map { position: relative; width: 100%; padding-top: 56.25%; border-radius: 10px; overflow: hidden; border: 1px solid #E8DFD1; box-shadow: 0 8px 24px rgba(20, 23, 21, 0.12); margin: 0 0 24px; }
+.ilp-route-map iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+.ilp-free-cancel { font-size: 14px; color: #4B5563; text-align: center; margin: 0 0 14px; }
+.ilp-aside-actions { display: flex; flex-direction: column; gap: 10px; }
+.ilp-aside-actions a { display: block; text-align: center; padding: 13px 18px; border-radius: 8px; font-size: 14px; font-weight: 700; text-decoration: none; }
+.ilp-btn-book { background: #C9A227; color: #141715; }
+.ilp-btn-book:hover { background: #A67C00; color: #FFFFFF; }
+.ilp-btn-wa { background: #25D366; color: #FFFFFF; }
+.ilp-btn-wa:hover { background: #1DA851; }
+</style>
+
+<section class="ilp-content-card">
           <h2>Route Map</h2>
           <div class="ilp-post-map">
-            <iframe src="https://maps.google.com/maps?q=Bab%20N'Ali%20Jebel%20Saghro%20Morocco&t=&z=9&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+            <div class="ilp-route-map"><iframe src="https://maps.google.com/maps?q=Bab%20N'Ali%20Jebel%20Saghro%20Morocco&t=&z=9&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe></div>
           </div>
         </section>
 
@@ -1044,7 +1070,7 @@ margin-top:-100px
           <div class="amount">€450</div>
         </div>
 
-        <table class="ilp-tariff-table">
+        <div class="ilp-price-table-wrap"><table class="ilp-price-table"="ilp-tariff-table"
           <thead>
             <tr>
               <th>Group Size</th>
@@ -1052,11 +1078,11 @@ margin-top:-100px
             </tr>
           </thead>
           <tbody>
-            <tr><td>2 people</td><td class="val">€540</td></tr>
-            <tr><td>3 people</td><td class="val">€490</td></tr>
-            <tr><td>4 people or more</td><td class="val">€450</td></tr>
+            <tr><td>2 people</td><td class="price">€540</td></tr>
+            <tr><td>3 people</td><td class="price">€490</td></tr>
+            <tr><td>4 people or more</td><td class="price">€450</td></tr>
           </tbody>
-        </table>
+        </table></div>
 
         <div class="ilp-cancel-badge">
           🛡️ Free cancellation up to 48 hours before pickup.
