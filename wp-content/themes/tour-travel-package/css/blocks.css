@@ -5,11 +5,11 @@ Description: Used to style blocks.
 
 /* Colors */
 .has-black-color {
-    color: #2f354d;
+    color: #1A1A1A;
 }
 
 .has-black-background-color {
-    background-color: #2f354d;
+    background-color: #1A1A1A;
 }
 
 .has-white-color {
@@ -369,7 +369,7 @@ a.wp-block-button__link {
 
 .widget .wp-block-tag-cloud a {
     border: 1px solid #dddddd;
-    color: #001837;
+    color: #111111;
     display: inline-block;
     font-size: 16px !important;
     line-height: 1.5;

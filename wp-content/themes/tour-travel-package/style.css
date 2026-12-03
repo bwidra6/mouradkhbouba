@@ -43,7 +43,7 @@ Tags: one-column, two-columns, three-columns, four-columns, left-sidebar, right-
 # Normalize
 --------------------------------------------------------------*/
 :root {
-    --primary-color: #f0923c;
+    --primary-color: #C9A227;
 }
 
 html {
@@ -120,7 +120,7 @@ h1 {
 
 mark {
     background: #ff0;
-    color: #001837;
+    color: #111111;
 }
 
 small {
@@ -287,7 +287,7 @@ h3,
 h4,
 h5,
 h6 {
-    color: #2f354d;
+    color: #1A1A1A;
     font-weight: bold;
     margin: 0 0 15px 0;
     font-family: 'Lexend', sans-serif !important;
@@ -622,11 +622,11 @@ a.comment-reply-link {
 }
 
 #infinite-handle span {
-    border: 1px solid #001837;
+    border: 1px solid #111111;
     padding: 5px 15px;
     width: auto;
     line-height: 1.5;
-    color: #001837;
+    color: #111111;
     display: block;
 }
 
@@ -691,7 +691,7 @@ a.comment-reply-link {
 .navigation .nav-links .page-numbers.current,
 .navigation .nav-links a:hover {
     background: #222 none repeat scroll 0 0;
-    border-color: #2195af;
+    border-color: #C9A227;
     color: #ffffff;
 }
 
@@ -713,7 +713,7 @@ a.comment-reply-link {
 }
 .page-links .post-page-numbers.current{
     background: #222 none repeat scroll 0 0;
-    border-color: #2195af;
+    border-color: #C9A227;
     color: #ffffff;
 }
 .navigation .nav-links .nav-next,
@@ -729,13 +729,13 @@ a.comment-reply-link {
 
 .navigation .nav-links .nav-links a:hover,
 .navigation .nav-links .nav-links a:hover {
-    background: #00132c;
+    background: #0D0D0D;
 }
 
 .post-navigation .nav-links a,
 .post-navigation .nav-links a:hover {
     background: #ffffff none repeat scroll 0 0;
-    color: #001837;
+    color: #111111;
     padding: 0;
 }
 
@@ -1014,7 +1014,7 @@ footer.entry-footer {
 }
 
 .entry-footer>span a {
-    color: #2f354d;
+    color: #1A1A1A;
     font-size: 16px;
 }
 
@@ -1081,7 +1081,7 @@ span.comments-link::before {
 .text-content p {
     font-size: 18px;
     line-height: 35px;
-    color: #2f354d;
+    color: #1A1A1A;
 }
 .related-post .text-content p {
     font-size: 17px;
@@ -1604,7 +1604,7 @@ a.read-more {
     position: fixed;
     width: 100%;
     height: 100%;
-    background: #e6eef8;
+    background: #FFFFFF;
     z-index: 9999;
 }
 .preloader {
@@ -1652,7 +1652,7 @@ a.read-more {
 #middle-header {
     border-bottom: solid 2px #f5f5fa;
     padding: 15px 0;
-    background: #e6eef8;
+    background: #FFFFFF;
 }
 
 h2.entry-title a {
@@ -1681,7 +1681,7 @@ p.header-button {
 #middle-header.sticky {
     position: fixed !important;
     width: 100%;
-    background: #e6eef8;
+    background: #FFFFFF;
     z-index: 99999;
     top: 0px;
 }
@@ -1689,7 +1689,7 @@ p.header-button {
     top: 32px;
 }
 .site-description {
-    color: #2f354d;
+    color: #1A1A1A;
     font-size: 18px;
     font-weight: 400;
     margin-bottom: 0;
@@ -1707,7 +1707,7 @@ p.header-button {
 }
 
 #header-social .tour_travel_package_widget_social ul li a::before {
-    color: #2f354d;
+    color: #1A1A1A;
     text-shadow: inherit;
     font-size: 14px;
     font-weight: 300;
@@ -1855,7 +1855,7 @@ p.header-button {
 }
 
 .gb_nav_menu li a {
-    color: #2f354d;
+    color: #1A1A1A;
     padding: 8px 15px;
     display: block;
     font-size: 14px;
@@ -1864,7 +1864,7 @@ p.header-button {
 
 .gb_nav_menu ul li a:active,
 .gb_nav_menu ul li a:hover {
-    color: #2f354d;
+    color: #1A1A1A;
 }
 
 .gb_nav_menu ul ul {
@@ -2237,7 +2237,7 @@ header.entry-header h1 {
 
 .sidebar .widget a,
 .sidebar .widget a:visited {
-    color: #001837;
+    color: #111111;
     word-wrap: break-word;
 }
 .entry-content .wp-block-button:not(.is-style-outline) .wp-block-button__link {
@@ -2302,7 +2302,7 @@ h2.entry-title {
 
 .widget .tagcloud a {
     border: 1px solid #dddddd;
-    color: #001837;
+    color: #111111;
     display: inline-block;
     font-size: 16px !important;
     line-height: 1.5;
@@ -2863,7 +2863,7 @@ div.wpcf7 {
 .site-title,
 .woocommerce-info::before,
 .site-title a:hover {
-    color: #2f354d;
+    color: #1A1A1A;
 }
 
 .woocommerce-info {
@@ -3181,7 +3181,7 @@ div.wpcf7 {
 }
 
 .woocommerce ul.products li.product .price ins {
-    color: #2f354d;
+    color: #1A1A1A;
 }
 
 .woocommerce ul.products li.product .woocommerce-loop-product__title {
@@ -3862,7 +3862,7 @@ a.wc-block-components-product-name {
         top: 110%;
         right: 0;
         overflow-y: scroll;
-        background-color: #2f354d;
+        background-color: #1A1A1A;
         overflow-x: hidden;
         transition: 0.5s;
         padding-top: 60px;
@@ -4389,7 +4389,7 @@ a.wc-block-components-product-name {
     font-size: 16px;
     letter-spacing: 0px;
     line-height: 24px;
-    color: #2f354d;
+    color: #1A1A1A;
     font-weight: 500;
     font-family: 'Lexend', sans-serif;
 
@@ -4499,7 +4499,7 @@ a.wc-block-components-product-name {
 .holiday-rantal-villas-section .mphb-room-type-title {
     font-family: 'Lexend', sans-serif;
     font-size: 20px;
-    color: #2f354d;
+    color: #1A1A1A;
     font-weight: 600;
 }
 
@@ -4513,7 +4513,7 @@ a.wc-block-components-product-name {
 .holiday-rantal-villas-section .mphb-regular-price strong {
     font-size: 16px;
 
-    color: #2f354d;
+    color: #1A1A1A;
     font-weight: 600;
     font-family: 'Lexend', sans-serif;
 }
@@ -5076,3 +5076,8 @@ h2 {
   margin-right : calc( -100vw / 2 + 100% / 2 );
   max-width    : 100vw;
 }
+/* Luxury rebrand (2026-12-03): black + gold */
+html, body { overflow-x: hidden; }
+#colophon { background: #141715 !important; }
+.header-button, .header-button a { color: #141715 !important; }
+.site-header.fixed #main-nav a { color: #141715 !important; }
