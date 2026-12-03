@@ -1,0 +1,2143 @@
+/* =========================================================
+   I LOVE TRAVELLING — DARK LUXURY REDESIGN (2026-12-03)
+   DRAFT stylesheet. Inject as ONE inline <style> into every
+   page, AFTER the theme stylesheet link and AFTER the page's
+   own inline <style> blocks where possible.
+
+   STRATEGY
+   - The custom .ilp- components define their own CSS
+     variables (--orange, --bg-blue, --card-bg, --text-main,
+     --text-muted, --border-color, --line-color) on their
+     root scopes (.ilp-home, .ilp-single-page, .ilp-post-page,
+     .ilp-ct-page, .ilp-about-page, .ilp-blog-page, .ilp-footer).
+     Section 10 redefines those variables to the dark palette,
+     which flips most custom components at once. Hardcoded
+     light colours are overridden explicitly in sections 12-22.
+   - Theme (Mizan) rules are overridden by equal-or-higher
+     specificity, with !important on colour/background/border
+     properties so the order of injection does not matter.
+   - Photos/images are NEVER touched. The left slide-in drawer
+     menu (.side_gb_nav, .ilp-drawer-*, .ilp-menu-overlay,
+     .ilp-burger) is already black+gold and is NOT restyled.
+   - The embedded Google Map iframes stay light (live maps,
+     cross-origin) — they sit inside a dark rounded frame.
+   - The gold Day N labels (.ilp-day-label) and the centred
+     760px reading column (.ilp-content-section) are kept.
+   - Fonts stay Playfair Display (headings) + Jost (body).
+
+   DESIGN TOKENS
+   Page bg #0D0E0D · surface #161816 · elevated #1D201D
+   Text #EDEDE6 · muted rgba(237,237,230,.62) · headings #FFFFFF
+   Gold #C9A227 · light gold #E3C565 · deep gold #A67C00
+   Buttons: gold bg + dark #141715 text · WhatsApp #25D366
+   ========================================================= */
+
+:root {
+  color-scheme: dark;
+  --dl-bg: #0D0E0D;
+  --dl-surface: #161816;
+  --dl-elevated: #1D201D;
+  --dl-text: #EDEDE6;
+  --dl-muted: rgba(237, 237, 230, 0.62);
+  --dl-faint: rgba(237, 237, 230, 0.45);
+  --dl-heading: #FFFFFF;
+  --dl-gold: #C9A227;
+  --dl-gold-light: #E3C565;
+  --dl-gold-deep: #A67C00;
+  --dl-dark-text: #141715;
+  --dl-border: rgba(255, 255, 255, 0.09);
+  --dl-border-strong: rgba(255, 255, 255, 0.14);
+  --dl-border-gold: rgba(201, 162, 39, 0.28);
+  --dl-wa: #25D366;
+  --dl-wa-dark: #1DA851;
+  --dl-green: #7ED491;
+  --dl-green-bg: rgba(46, 125, 50, 0.16);
+  --dl-red: #F08080;
+  --dl-red-bg: rgba(185, 28, 28, 0.16);
+}
+
+/* =========================================================
+   1. PAGE CANVAS, BASE TEXT, LINKS, SELECTION
+   ========================================================= */
+html,
+body {
+  background: var(--dl-bg) !important;
+}
+body {
+  color: var(--dl-text) !important;
+}
+::selection {
+  background: rgba(201, 162, 39, 0.38) !important;
+  color: #FFFFFF !important;
+}
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0D0E0D;
+}
+::-webkit-scrollbar-thumb {
+  background: #2A2E2A;
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C9A227;
+}
+:focus-visible {
+  outline: 2px solid #C9A227 !important;
+  outline-offset: 2px;
+}
+a {
+  color: var(--dl-text);
+}
+a:hover,
+a:active {
+  color: var(--dl-gold) !important;
+}
+a:visited {
+  color: var(--dl-text);
+}
+
+/* =========================================================
+   2. HEADINGS, TEXT, LISTS, QUOTES, CODE, TABLES
+   ========================================================= */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--dl-heading);
+}
+p {
+  color: var(--dl-text) !important;
+}
+ul li, ol li {
+  color: var(--dl-text);
+}
+strong, b {
+  color: var(--dl-heading);
+}
+small {
+  color: var(--dl-muted);
+}
+hr {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  border: 0 !important;
+}
+blockquote {
+  background: var(--dl-surface) !important;
+  border-left: 3px solid var(--dl-gold) !important;
+  border-radius: 0 10px 10px 0 !important;
+  color: var(--dl-text) !important;
+  padding: 18px 22px !important;
+  margin: 0 0 1.5em !important;
+}
+blockquote p {
+  color: var(--dl-text) !important;
+}
+pre {
+  background: var(--dl-elevated) !important;
+  border: 1px solid var(--dl-border) !important;
+  border-radius: 10px !important;
+  color: var(--dl-text) !important;
+}
+code, kbd, tt, var {
+  background: rgba(201, 162, 39, 0.12) !important;
+  color: var(--dl-gold-light) !important;
+  border-radius: 4px !important;
+  padding: 1px 6px !important;
+}
+pre code {
+  background: transparent !important;
+  padding: 0 !important;
+}
+mark {
+  background: rgba(201, 162, 39, 0.35) !important;
+  color: var(--dl-text) !important;
+}
+abbr, acronym {
+  border-bottom-color: rgba(255, 255, 255, 0.3) !important;
+}
+table {
+  background: transparent !important;
+  color: var(--dl-text) !important;
+}
+td, th {
+  border-color: var(--dl-border) !important;
+  color: var(--dl-text) !important;
+}
+th {
+  background: var(--dl-elevated) !important;
+  color: var(--dl-heading) !important;
+}
+caption {
+  color: var(--dl-muted) !important;
+}
+figure {
+  color: var(--dl-text) !important;
+}
+figcaption, .wp-caption-text {
+  color: var(--dl-muted) !important;
+}
+
+/* =========================================================
+   3. THEME BUTTONS + LINK BUTTONS
+   Gold background, dark text (white text on gold is unreadable)
+   ========================================================= */
+button,
+a.button,
+input[type="button"],
+input[type="reset"],
+input[type="submit"],
+.wc-block-cart__submit-container {
+  background: var(--dl-gold) !important;
+  color: var(--dl-dark-text) !important;
+  border: none !important;
+  border-radius: 8px !important;
+}
+button:hover,
+a.button:hover,
+input[type="button"]:hover,
+input[type="reset"]:hover,
+input[type="submit"]:hover,
+.wc-block-cart__submit-container:hover {
+  background: var(--dl-gold-light) !important;
+  border-color: transparent !important;
+  color: var(--dl-dark-text) !important;
+}
+button:focus,
+input[type="button"]:focus,
+input[type="reset"]:focus,
+input[type="submit"]:focus,
+button:active,
+input[type="button"]:active,
+input[type="reset"]:active,
+input[type="submit"]:active {
+  border-color: var(--dl-gold) !important;
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.25) !important;
+  color: var(--dl-dark-text) !important;
+}
+.custom-button {
+  background: transparent !important;
+  border: 1px solid var(--dl-gold) !important;
+  color: var(--dl-gold) !important;
+}
+.custom-button:hover {
+  background: var(--dl-gold) !important;
+  color: var(--dl-dark-text) !important;
+  border-color: var(--dl-gold) !important;
+}
+a.more {
+  border-color: rgba(255, 255, 255, 0.55) !important;
+  color: #FFFFFF !important;
+}
+a.more:hover {
+  background: var(--dl-gold) !important;
+  border-color: var(--dl-gold) !important;
+  color: var(--dl-dark-text) !important;
+}
+a.read-more {
+  color: var(--dl-gold) !important;
+}
+.post-button a {
+  background: var(--dl-gold) !important;
+  color: var(--dl-dark-text) !important;
+}
+.post-button a:hover {
+  color: var(--dl-dark-text) !important;
+  background: var(--dl-gold-light) !important;
+}
+.header-button,
+p.header-button {
+  background: var(--dl-gold) !important;
+  color: var(--dl-dark-text) !important;
+}
+.header-button a {
+  color: var(--dl-dark-text) !important;
+}
+.header-button a:hover {
+  color: var(--dl-dark-text) !important;
+}
+.meta-nav {
+  background: var(--dl-gold) !important;
+  color: var(--dl-dark-text) !important;
+}
+#infinite-handle span {
+  border-color: var(--dl-border-strong) !important;
+  color: var(--dl-text) !important;
+}
+#infinite-handle span:hover {
+  border-color: var(--dl-gold) !important;
+  background: var(--dl-gold) !important;
+  color: var(--dl-dark-text) !important;
+}
+li.woocommerce-MyAccount-navigation-link {
+  background: var(--dl-gold) !important;
+}
+li.woocommerce-MyAccount-navigation-link a {
+  color: var(--dl-dark-text) !important;
+}
+
+/* =========================================================
+   4. THEME FORMS — dark fields, gold focus glow
+   ========================================================= */
+label {
+  color: var(--dl-text) !important;
+}
+input[type="text"],
+input[type="email"],
+input[type="url"],
+input[type="password"],
+input[type="search"],
+input[type="date"],
+input[type="tel"],
+input[type="number"],
+textarea,
+select {
+  color: rgba(255, 255, 255, 0.85) !important;
+  border: 1px solid var(--dl-border-strong) !important;
+  background-color: var(--dl-elevated) !important;
+  border-radius: 8px !important;
+}
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="url"]:focus,
+input[type="password"]:focus,
+input[type="search"]:focus,
+input[type="date"]:focus,
+input[type="tel"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus {
+  color: #FFFFFF !important;
+  border-color: var(--dl-gold) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.18) !important;
+  background-color: var(--dl-elevated) !important;
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--dl-faint) !important;
+}
+select option {
+  background: var(--dl-elevated) !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--dl-gold) !important;
+}
+input:-webkit-autofill,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px var(--dl-elevated) inset !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.85) !important;
+  caret-color: rgba(255, 255, 255, 0.85) !important;
+}
+input[type="submit"] {
+  background: var(--dl-gold) !important;
+  color: var(--dl-dark-text) !important;
+}
+input[type="submit"]:hover {
+  background: var(--dl-gold-light) !important;
+  color: var(--dl-dark-text) !important;
+}
+
+/* =========================================================
+   5. HEADER + DESKTOP NAVIGATION
+   (the mobile slide-in drawer is NOT touched here)
+   ========================================================= */
+#middle-header {
+  background: var(--dl-bg) !important;
+  border-bottom: 1px solid var(--dl-border) !important;
+}
+#middle-header.sticky {
+  background: var(--dl-bg) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5) !important;
+}
+.site-description {
+  color: var(--dl-muted) !important;
+}
+.site-title > a {
+  color: var(--dl-gold) !important;
+}
+.woo-box {
+  background: var(--dl-surface) !important;
+  border: 1px solid var(--dl-border) !important;
+}
+.gb_nav_menu li a {
+  color: var(--dl-text) !important;
+}
+.gb_nav_menu ul li a:active,
+.gb_nav_menu ul li a:hover {
+  color: var(--dl-gold) !important;
+}
+.gb_nav_menu li.current-menu-item > a,
+.gb_nav_menu li.current_page_item > a,
+.gb_nav_menu li.current_page_ancestor > a {
+  color: var(--dl-gold) !important;
+}
+.gb_nav_menu ul ul {
+  background: var(--dl-surface) !important;
+  border: 1px solid var(--dl-border-gold) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55) !important;
+  padding: 6px !important;
+}
+.gb_nav_menu ul ul a {
+  color: var(--dl-text) !important;
+}
+.gb_nav_menu ul ul a:hover {
+  background: rgba(201, 162, 39, 0.14) !important;
+  color: var(--dl-gold) !important;
+}
+.sf-arrows .sf-with-ul:after {
+  color: var(--dl-muted) !important;
+}
+#header-social .tour_travel_package_widget_social ul li a::before {
+  color: rgba(237, 237, 230, 0.75) !important;
+}
+#header-social .tour_travel_package_widget_social ul li a:hover::before {
+  color: var(--dl-gold) !important;
+}
+.search-form input.search-field {
+  border-color: var(--dl-border-strong) !important;
+  background-color: var(--dl-elevated) !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+.site-header.fixed {
+  background-color: var(--dl-bg) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5) !important;
+}
+.site-header.fixed #main-nav {
+  background: var(--dl-bg) !important;
+}
+.site-header.fixed #main-nav a {
+  color: var(--dl-text) !important;
+}
+.site-info a {
+  color: var(--dl-muted) !important;
+}
+
+/* =========================================================
+   6. CONTENT — articles, page headers, meta, navigation
+   ========================================================= */
+#content {
+  background: transparent !important;
+}
+#primary article.hentry {
+  background: var(--dl-surface) !important;
+  border: 1px solid var(--dl-border) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35) !important;
+}
+#primary article.hentry:hover {
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5) !important;
+}
+#primary article.sticky.hentry {
+  background: rgba(201, 162, 39, 0.12) !important;
+  border-left: 3px solid var(--dl-gold) !important;
+}
+.page-header {
+  background: var(--dl-surface) !important;
+  border: 1px solid var(--dl-border) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35) !important;
+}
+.page-header .page-title {
+  color: var(--dl-heading) !important;
+}
+h2.entry-title a {
+  color: var(--dl-heading) !important;
+}
+h2.entry-title a:hover {
+  color: var(--dl-gold) !important;
+}
+.entry-meta,
+.entry-meta a {
+  color: var(--dl-muted) !important;
+}
+.entry-meta a:hover {
+  color: var(--dl-gold) !important;
+}
+.entry-footer {
+  background: var(--dl-elevated) !important;
+  border-radius: 8px !important;
+}
+.entry-footer > span a {
+  color: var(--dl-text) !important;
+}
+.entry-footer a:hover {
+  color: var(--dl-gold) !important;
+}
+.entry-footer > span::after {
+  color: var(--dl-faint) !important;
+}
+.text-content p {
+  color: var(--dl-text) !important;
+}
+.related-post .text-content p {
+  color: var(--dl-muted) !important;
+}
+.custom-entry-date {
+  background: var(--dl-gold) !important;
+}
+.custom-entry-date span.entry-month,
+.custom-entry-date span.entry-day {
+  color: var(--dl-dark-text) !important;
+}
+.post-navigation a {
+  color: var(--dl-text) !important;
+}
+.post-navigation a:hover {
+  color: var(--dl-gold) !important;
+}
+.post-navigation .nav-previous,
+.post-navigation .nav-next {
+  border-bottom-color: var(--dl-gold) !important;
+}
+.post-navigation .nav-links a,
+.post-navigation .nav-links a:hover {
+  background: var(--dl-surface) !important;
+  color: var(--dl-text) !important;
+}
+.navigation .nav-links a {
+  background: var(--dl-gold) !important;
+  color: var(--dl-dark-text) !important;
+}
+.navigation .nav-links a:hover {
+  background: var(--dl-gold-light) !important;
+  color: var(--dl-dark-text) !important;
+}
+.navigation .nav-links .page-numbers.current {
+  background: var(--dl-elevated) !important;
+  border: 1px solid var(--dl-gold) !important;
+  color: var(--dl-gold-light) !important;
+}
+.page-numbers.dots {
+  color: var(--dl-muted) !important;
+}
+.page-links .post-page-numbers {
+  background: var(--dl-gold) !important;
+  color: var(--dl-dark-text) !important;
+}
+.page-links .post-page-numbers.current {
+  background: var(--dl-elevated) !important;
+  border: 1px solid var(--dl-gold) !important;
+  color: var(--dl-gold-light) !important;
+}
+#breadcrumb {
+  background: transparent !important;
+}
+#breadcrumb .breadcrumb-trail li,
+#breadcrumb .breadcrumb-trail li a {
+  color: var(--dl-muted) !important;
+}
+#breadcrumb .breadcrumb-trail li a:hover {
+  color: var(--dl-gold) !important;
+}
+#breadcrumb .breadcrumb-trail li.trail-end {
+  color: var(--dl-text) !important;
+}
+#breadcrumb span,
+#breadcrumb .submit {
+  background: var(--dl-gold) !important;
+  color: var(--dl-dark-text) !important;
+}
+
+/* =========================================================
+   7. SIDEBAR WIDGETS
+   ========================================================= */
+.sidebar .widget {
+  background: var(--dl-surface) !important;
+  border: 1px solid var(--dl-border) !important;
+  border-bottom: 3px solid var(--dl-gold) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35) !important;
+}
+.sidebar .widget:hover {
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5) !important;
+}
+.sidebar .widget_block h2,
+.sidebar .widget-title,
+.sidebar .wp-block-archives__label,
+.sidebar .wp-block-search__label,
+.sidebar .wp-block-categories__label {
+  color: var(--dl-heading) !important;
+  border-bottom-color: var(--dl-border) !important;
+}
+.sidebar .widget a,
+.sidebar .widget a:visited {
+  color: var(--dl-text) !important;
+}
+.sidebar .widget a:hover,
+.sidebar .widget a:active {
+  color: var(--dl-gold) !important;
+}
+.sidebar ul li::before {
+  color: var(--dl-gold) !important;
+}
+.sidebar .search-form .search-submit {
+  background: var(--dl-gold) !important;
+  color: var(--dl-dark-text) !important;
+}
+.sidebar .search-form .search-submit:hover {
+  background: var(--dl-gold-light) !important;
+  color: var(--dl-dark-text) !important;
+}
+.sidebar form input.search-field {
+  border-color: var(--dl-border-strong) !important;
+  background-color: var(--dl-elevated) !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+.widget .tagcloud a {
+  border-color: var(--dl-border-strong) !important;
+  color: var(--dl-text) !important;
+}
+.widget .tagcloud a:hover {
+  border-color: var(--dl-gold) !important;
+  color: var(--dl-gold) !important;
+}
+.widget_calendar caption {
+  background: var(--dl-gold) !important;
+  color: var(--dl-dark-text) !important;
+}
+.widget_calendar .pad {
+  background: var(--dl-elevated) !important;
+}
+.widget_calendar #today {
+  background: var(--dl-gold) !important;
+  color: var(--dl-dark-text) !important;
+}
+.widget_calendar table th,
+.widget_calendar table td {
+  color: var(--dl-text) !important;
+}
+.tour_travel_package_widget_recent_posts .recent-posts-title a {
+  color: var(--dl-text) !important;
+}
+.tour_travel_package_widget_recent_posts .recent-posts-title a:hover {
+  color: var(--dl-gold) !important;
+}
+.tour_travel_package_widget_recent_posts .recent-posts-date {
+  color: var(--dl-muted) !important;
+}
+.widget_categories li > a,
+.widget_archive li > a {
+  color: var(--dl-text) !important;
+}
+
+/* =========================================================
+   8. COMMENTS
+   ========================================================= */
+.comment .comment-body {
+  background-color: var(--dl-surface) !important;
+  border: 1px solid var(--dl-border) !important;
+  border-radius: 14px !important;
+  color: var(--dl-text) !important;
+}
+.comment-author.vcard {
+  color: var(--dl-heading) !important;
+}
+.comment-metadata {
+  color: var(--dl-muted) !important;
+}
+.comment-metadata > a {
+  color: var(--dl-muted) !important;
+}
+.comment-metadata > a:hover {
+  color: var(--dl-gold) !important;
+}
+.comment-list .children {
+  border-left-color: var(--dl-border-strong) !important;
+}
+.comment-content,
+.comment-content p {
+  color: var(--dl-text) !important;
+}
+.comment-respond label {
+  color: var(--dl-text) !important;
+}
+#commentform span.required {
+  color: var(--dl-red) !important;
+}
+.comments-title {
+  color: var(--dl-heading) !important;
+}
+#comment-form-title {
+  color: var(--dl-heading) !important;
+}
+.comment-notes {
+  color: var(--dl-muted) !important;
+}
+.authorbox {
+  background: var(--dl-surface) !important;
+  border: 1px solid var(--dl-border) !important;
+  border-radius: 14px !important;
+  padding: 20px !important;
+}
+.authorbox .author-info h4 {
+  color: var(--dl-heading) !important;
+}
+
+/* =========================================================
+   9. THEME FOOTER (safety net — the theme footer is hidden
+   by the page's own CSS; the live footer is .ilp-footer)
+   + PRELOADER + SCROLL-TOP + 404
+   ========================================================= */
+#colophon {
+  background: var(--dl-bg) !important;
+  border-top: 3px solid var(--dl-gold) !important;
+  color: var(--dl-muted) !important;
+}
+#colophon a {
+  color: var(--dl-muted) !important;
+}
+#colophon a:hover {
+  color: var(--dl-gold) !important;
+}
+#footer-widgets {
+  background: #101211 !important;
+  color: var(--dl-muted) !important;
+}
+#footer-widgets a,
+#footer-widgets p {
+  color: var(--dl-muted) !important;
+}
+#footer-widgets a:hover {
+  color: var(--dl-gold) !important;
+}
+#footer-widgets .widget-title,
+#footer-widgets .wp-block-archives__label,
+#footer-widgets .wp-block-categories__label,
+#footer-widgets .wp-block-search__label {
+  color: var(--dl-heading) !important;
+}
+#footer-widgets h1, #footer-widgets h2, #footer-widgets h3,
+#footer-widgets h4, #footer-widgets h5, #footer-widgets h6 {
+  color: var(--dl-heading) !important;
+}
+.loader-head {
+  background: var(--dl-bg) !important;
+}
+.spinner {
+  box-shadow: 4px 4px 5px rgba(255, 255, 255, 0.08) inset !important;
+}
+.spinner-2 {
+  border-top-color: var(--dl-gold-light) !important;
+}
+#scrollToTopBtn {
+  background-color: var(--dl-surface) !important;
+  border: 1px solid rgba(201, 162, 39, 0.5) !important;
+  color: var(--dl-gold) !important;
+}
+#scrollToTopBtn:hover {
+  background-color: var(--dl-gold) !important;
+  color: var(--dl-dark-text) !important;
+}
+#scrollToTopBtn #progressCircle circle {
+  stroke: var(--dl-gold) !important;
+}
+#quick-links-404 ul li a {
+  color: var(--dl-text) !important;
+}
+#quick-links-404 ul li a:hover {
+  color: var(--dl-gold) !important;
+}
+.screen-reader-text:focus {
+  background-color: var(--dl-surface) !important;
+  color: var(--dl-gold) !important;
+  box-shadow: 0 0 2px 2px rgba(201, 162, 39, 0.5) !important;
+}
+
+/* =========================================================
+   10. .ILP- COMPONENT VARIABLE OVERRIDES — THE BIG LEVER
+   Every custom component scopes its own palette to these
+   variables. Flipping them flips the whole custom UI to dark.
+   (Values: deep gold = text accents; light gold = hover bg.)
+   ========================================================= */
+.ilp-home,
+.ilp-single-page,
+.ilp-post-page,
+.ilp-ct-page,
+.ilp-about-page,
+.ilp-blog-page,
+.ilp-footer {
+  --orange: #C9A227 !important;
+  --orange-hover: #E3C565 !important;
+  --dark: #141715 !important;
+  --bg-blue: #0D0E0D !important;
+  --card-bg: #161816 !important;
+  --text-main: #EDEDE6 !important;
+  --text-muted: rgba(237, 237, 230, 0.62) !important;
+  --border-color: rgba(201, 162, 39, 0.18) !important;
+  --line-color: rgba(255, 255, 255, 0.09) !important;
+  --dark-elevated: #1D201D !important;
+}
+.ilp-single-page,
+.ilp-post-page {
+  --orange: #C9A227 !important;
+  --orange-hover: #E3C565 !important;
+  --dark: #141715 !important;
+  --card-bg: #161816 !important;
+  --text-main: #EDEDE6 !important;
+  --text-muted: rgba(237, 237, 230, 0.62) !important;
+  --border-color: rgba(255, 255, 255, 0.09) !important;
+  --line-color: rgba(255, 255, 255, 0.09) !important;
+}
+.ilp-ct-page,
+.ilp-about-page,
+.ilp-blog-page {
+  --orange: #C9A227 !important;
+  --orange-hover: #E3C565 !important;
+  --dark: #141715 !important;
+  --bg-blue: #0D0E0D !important;
+  --card-bg: #161816 !important;
+  --text-main: #EDEDE6 !important;
+  --text-muted: rgba(237, 237, 230, 0.62) !important;
+  --border-color: rgba(255, 255, 255, 0.09) !important;
+  --line-color: rgba(255, 255, 255, 0.09) !important;
+}
+.ilp-footer {
+  --orange: #C9A227 !important;
+  --orange-hover: #E3C565 !important;
+  --dark: #141715 !important;
+  --bg-blue: #0D0E0D !important;
+  --card-bg: #161816 !important;
+  --text-main: #EDEDE6 !important;
+  --text-muted: rgba(237, 237, 230, 0.62) !important;
+  --border-color: rgba(255, 255, 255, 0.09) !important;
+  --line-color: rgba(255, 255, 255, 0.09) !important;
+  --dark-elevated: #1D201D !important;
+}
+
+/* =========================================================
+   11. TYPOGRAPHY — centred reading column (KEPT) + Day N
+   ========================================================= */
+.ilp-content-section {
+  background: transparent !important;
+}
+.ilp-content-section h2,
+.ilp-content-section h3 {
+  color: #FFFFFF !important;
+}
+.ilp-content-section p,
+.ilp-content-section li {
+  color: #EDEDE6 !important;
+}
+.ilp-content-section a {
+  color: #C9A227 !important;
+}
+.ilp-day-label,
+.ilp-post-day-label {
+  color: #C9A227 !important;
+}
+.ilp-content-section .ilp-day-label {
+  color: #C9A227 !important;
+}
+
+/* =========================================================
+   12. HOME PAGE (.ilp-home)
+   ========================================================= */
+.ilp-home {
+  background-color: #0D0E0D !important;
+  color: #EDEDE6 !important;
+}
+.ilp-home .ilp-hero {
+  background-color: #0D0E0D !important;
+}
+.ilp-home .ilp-hero::before {
+  background: linear-gradient(to bottom, rgba(13, 14, 13, 0.2), #0D0E0D) !important;
+}
+.ilp-home .ilp-hero-heading {
+  color: #FFFFFF !important;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.85) !important;
+}
+.ilp-home .ilp-hero-subheading {
+  color: rgba(237, 237, 230, 0.85) !important;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8) !important;
+}
+.ilp-home .ilp-intro-kicker {
+  color: #E3C565 !important;
+}
+.ilp-home .ilp-intro-heading {
+  color: #FFFFFF !important;
+}
+.ilp-home .ilp-intro-text {
+  color: rgba(237, 237, 230, 0.78) !important;
+}
+.ilp-home .ilp-intro-button {
+  color: #141715 !important;
+  border-color: #C9A227 !important;
+}
+.ilp-home .ilp-intro-button:hover {
+  color: #141715 !important;
+}
+.ilp-home .ilp-hero-btn-primary {
+  background: #C9A227 !important;
+  color: #141715 !important;
+}
+.ilp-home .ilp-hero-btn-primary:hover {
+  background: #E3C565 !important;
+  color: #141715 !important;
+}
+.ilp-home .ilp-hero-btn-ghost {
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  color: #FFFFFF !important;
+}
+.ilp-home .ilp-hero-btn-ghost:hover {
+  border-color: #C9A227 !important;
+  color: #E3C565 !important;
+}
+.ilp-home .ilp-trust-strip {
+  background: #161816 !important;
+  border-top: 1px solid rgba(201, 162, 39, 0.28) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+.ilp-home .ilp-trust-item strong {
+  color: #E3C565 !important;
+}
+.ilp-home .ilp-trust-item span {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+.ilp-home .ilp-sec-title {
+  color: #FFFFFF !important;
+}
+.ilp-home .ilp-sec-kicker {
+  color: #C9A227 !important;
+}
+.ilp-home .ilp-sec-sub {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+.ilp-home .ilp-sec-white {
+  background: #0D0E0D !important;
+}
+.ilp-home .ilp-card {
+  background: #161816 !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35) !important;
+  border-radius: 14px !important;
+}
+.ilp-home .ilp-card:hover {
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55) !important;
+}
+.ilp-home .ilp-card-title {
+  color: #FFFFFF !important;
+}
+.ilp-home .ilp-card-text {
+  color: rgba(237, 237, 230, 0.72) !important;
+}
+.ilp-home .ilp-card-price {
+  color: #E3C565 !important;
+}
+.ilp-home .ilp-card-cta {
+  color: #C9A227 !important;
+}
+.ilp-home .ilp-exc-card {
+  background: #161816 !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+  border-radius: 14px !important;
+}
+.ilp-home .ilp-exc-card:hover {
+  border-color: rgba(201, 162, 39, 0.35) !important;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55) !important;
+}
+.ilp-home .ilp-exc-title {
+  color: #FFFFFF !important;
+}
+.ilp-home .ilp-exc-meta {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+.ilp-home .ilp-exc-btn {
+  background: #C9A227 !important;
+  color: #141715 !important;
+}
+.ilp-home .ilp-exc-card:hover .ilp-exc-btn {
+  background: #E3C565 !important;
+  color: #141715 !important;
+}
+.ilp-home .ilp-exc-wa {
+  background: #25D366 !important;
+  color: #FFFFFF !important;
+}
+.ilp-home .ilp-exc-wa:hover {
+  background: #1DA851 !important;
+  color: #FFFFFF !important;
+}
+.ilp-home .ilp-culture-card {
+  background: #161816 !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+  border-radius: 14px !important;
+}
+.ilp-home .ilp-culture-card:hover {
+  border-color: rgba(201, 162, 39, 0.35) !important;
+}
+.ilp-home .ilp-culture-title {
+  color: #FFFFFF !important;
+}
+.ilp-home .ilp-culture-text {
+  color: rgba(237, 237, 230, 0.72) !important;
+}
+.ilp-home .ilp-culture-cta {
+  color: #C9A227 !important;
+}
+.ilp-home .ilp-bento-tag {
+  background: #C9A227 !important;
+  color: #141715 !important;
+}
+.ilp-home .ilp-btn-solid {
+  background: #C9A227 !important;
+  color: #141715 !important;
+}
+.ilp-home .ilp-btn-solid:hover {
+  background: #E3C565 !important;
+  color: #141715 !important;
+}
+.ilp-home .ilp-btn-ghost {
+  border-color: #C9A227 !important;
+  color: #C9A227 !important;
+}
+.ilp-home .ilp-btn-ghost:hover {
+  background: rgba(201, 162, 39, 0.12) !important;
+  color: #E3C565 !important;
+}
+.ilp-home .ilp-video-cta {
+  background: #161816 !important;
+}
+.ilp-home .ilp-video-kicker {
+  color: #C9A227 !important;
+}
+.ilp-home .ilp-video-title {
+  color: #FFFFFF !important;
+}
+.ilp-home .ilp-video-text {
+  color: rgba(237, 237, 230, 0.72) !important;
+}
+.ilp-home .ilp-video-play {
+  background: #C9A227 !important;
+  color: #141715 !important;
+}
+.ilp-home .ilp-video-play:hover {
+  background: #E3C565 !important;
+  color: #141715 !important;
+}
+.ilp-home .ilp-guide-band {
+  background: #161816 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+.ilp-home .ilp-guide-copy h2 {
+  color: #FFFFFF !important;
+}
+.ilp-home .ilp-guide-copy p {
+  color: rgba(237, 237, 230, 0.78) !important;
+}
+.ilp-home .ilp-guide-badge {
+  background: #C9A227 !important;
+  color: #141715 !important;
+}
+.ilp-home .ilp-contact-split {
+  background: #0D0E0D !important;
+}
+.ilp-home .ilp-contact-info h2 {
+  color: #FFFFFF !important;
+}
+.ilp-home .ilp-contact-info p {
+  color: rgba(237, 237, 230, 0.78) !important;
+}
+.ilp-home .ilp-contact-icon {
+  color: #C9A227 !important;
+}
+.ilp-home .ilp-dark-form {
+  background: #161816 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 16px !important;
+}
+.ilp-home .ilp-dark-form label {
+  color: rgba(237, 237, 230, 0.85) !important;
+}
+.ilp-home .ilp-dark-field {
+  background: #1D201D !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+.ilp-home .ilp-dark-field:focus {
+  border-color: #C9A227 !important;
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.18) !important;
+}
+.ilp-home .ilp-dark-submit {
+  background: #C9A227 !important;
+  color: #141715 !important;
+}
+.ilp-home .ilp-dark-submit:hover {
+  background: #E3C565 !important;
+  color: #141715 !important;
+}
+.ilp-home .ilp-contact-wa {
+  color: #25D366 !important;
+}
+.ilp-home .ilp-contact-wa:hover {
+  color: #7ED491 !important;
+}
+.ilp-home .ilp-dark-form .ilp-form-status {
+  color: rgba(237, 237, 230, 0.85) !important;
+}
+
+/* =========================================================
+   13. TOURS INDEX — 67-trip index (.ilp-tours-index)
+   ========================================================= */
+.ilp-tours-index {
+  background: #0D0E0D !important;
+  color: #EDEDE6 !important;
+}
+.ilp-tours-index h1 {
+  color: #FFFFFF !important;
+}
+.ilp-tours-index h1 span {
+  color: #C9A227 !important;
+}
+.ilp-tours-index .ilp-tours-subtitle {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+.ilp-tours-index .ilp-tours-group h2 {
+  color: #FFFFFF !important;
+  border-bottom-color: rgba(201, 162, 39, 0.28) !important;
+}
+.ilp-tours-index .ilp-tours-group h2::before {
+  background: #C9A227 !important;
+}
+.ilp-tours-index .ilp-tour-card {
+  background: #161816 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35) !important;
+}
+.ilp-tours-index .ilp-tour-card:hover {
+  border-color: rgba(201, 162, 39, 0.35) !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55) !important;
+}
+.ilp-tours-index .ilp-tour-card h3 {
+  color: #FFFFFF !important;
+}
+.ilp-tours-index .ilp-tour-card p {
+  color: rgba(237, 237, 230, 0.72) !important;
+}
+.ilp-tours-index .ilp-tour-price {
+  color: #E3C565 !important;
+}
+.ilp-tours-index .ilp-tour-meta {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+.ilp-tours-index .ilp-tour-link {
+  color: #C9A227 !important;
+}
+.ilp-tours-index .ilp-tour-link:hover {
+  color: #E3C565 !important;
+}
+
+/* =========================================================
+   14. TOUR PAGE — TEMPLATE A (.ilp-single-page)
+   ========================================================= */
+.ilp-single-page {
+  background-color: #0D0E0D !important;
+  color: #EDEDE6 !important;
+}
+.ilp-single-page h1 {
+  color: #FFFFFF !important;
+}
+.ilp-single-page h2 {
+  color: #FFFFFF !important;
+}
+.ilp-single-page h2::after {
+  background: #C9A227 !important;
+}
+.ilp-single-page .ilp-single-sub {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+.ilp-single-page .ilp-post-meta-bar {
+  background: #161816 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+.ilp-single-page .ilp-post-meta-bar span {
+  color: rgba(237, 237, 230, 0.72) !important;
+}
+.ilp-single-page .ilp-post-meta-bar b {
+  color: #E3C565 !important;
+}
+.ilp-single-page .ilp-post-breadcrumb a {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+.ilp-single-page .ilp-post-breadcrumb a:hover {
+  color: #C9A227 !important;
+}
+.ilp-single-page .ilp-post-breadcrumb .current {
+  color: #EDEDE6 !important;
+}
+.ilp-single-page .ilp-content-card {
+  background: #161816 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35) !important;
+}
+.ilp-single-page .ilp-content-card p,
+.ilp-single-page .ilp-content-card li {
+  color: #EDEDE6 !important;
+}
+.ilp-single-page .ilp-content-card a {
+  color: #C9A227 !important;
+}
+.ilp-single-page .ilp-content-card h2,
+.ilp-single-page .ilp-content-card h3,
+.ilp-single-page .ilp-content-card h4 {
+  color: #FFFFFF !important;
+}
+.ilp-single-page .ilp-content-card h2 {
+  border-bottom-color: rgba(255, 255, 255, 0.09) !important;
+}
+.ilp-single-page .ilp-day {
+  color: #C9A227 !important;
+}
+.ilp-single-page .ilp-info-grid .ilp-info {
+  background: #1D201D !important;
+  border-left-color: #C9A227 !important;
+  border-radius: 8px !important;
+}
+.ilp-single-page .ilp-info-grid .ilp-info span {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+.ilp-single-page .ilp-info-grid .ilp-info strong {
+  color: #EDEDE6 !important;
+}
+.ilp-single-page .ilp-info-grid .ilp-info ul {
+  color: #EDEDE6 !important;
+}
+.ilp-single-page .ilp-include,
+.ilp-single-page .ilp-exclude {
+  color: #EDEDE6 !important;
+}
+.ilp-single-page .ilp-include li::before {
+  color: #7ED491 !important;
+}
+.ilp-single-page .ilp-exclude li::before {
+  color: #F08080 !important;
+}
+.ilp-single-page .ilp-single-aside {
+  background: #161816 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35) !important;
+}
+.ilp-single-page .ilp-single-aside h3 {
+  color: #FFFFFF !important;
+  border-bottom-color: rgba(255, 255, 255, 0.09) !important;
+}
+.ilp-single-page .ilp-single-aside h3::before {
+  background: #C9A227 !important;
+}
+.ilp-single-page .ilp-single-aside .price-row {
+  background: #1D201D !important;
+  border-radius: 8px !important;
+}
+.ilp-single-page .ilp-single-aside .price-row span {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+.ilp-single-page .ilp-single-aside .price-row strong {
+  color: #E3C565 !important;
+}
+.ilp-single-page .ilp-single-aside .price-row strong small {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+.ilp-single-page .ilp-single-aside p {
+  color: rgba(237, 237, 230, 0.72) !important;
+}
+.ilp-single-page .ilp-scroll-book-btn {
+  background: #C9A227 !important;
+  color: #141715 !important;
+}
+.ilp-single-page .ilp-scroll-book-btn:hover {
+  background: #E3C565 !important;
+  color: #141715 !important;
+}
+.ilp-single-page .ilp-wa-btn {
+  background: #25D366 !important;
+  color: #FFFFFF !important;
+}
+.ilp-single-page .ilp-wa-btn:hover {
+  background: #1DA851 !important;
+  color: #FFFFFF !important;
+}
+.ilp-single-page .ilp-fact-row {
+  background: #1D201D !important;
+  border-radius: 8px !important;
+}
+.ilp-single-page .ilp-fact-row span {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+.ilp-single-page .ilp-fact-row strong {
+  color: #EDEDE6 !important;
+}
+.ilp-single-page .ilp-form-status {
+  color: rgba(237, 237, 230, 0.85) !important;
+}
+.ilp-single-page .ilp-gallery-section {
+  background: #0D0E0D !important;
+}
+.ilp-single-page .ilp-gallery-section h2 {
+  color: #FFFFFF !important;
+}
+.ilp-single-page .ilp-related-tours {
+  background: #0D0E0D !important;
+}
+.ilp-single-page .ilp-related-tours h2 {
+  color: #FFFFFF !important;
+}
+.ilp-single-page .ilp-related-grid .ilp-tour-card {
+  background: #161816 !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+  border-radius: 14px !important;
+}
+.ilp-single-page .ilp-related-grid .ilp-tour-card:hover {
+  border-color: rgba(201, 162, 39, 0.35) !important;
+}
+.ilp-single-page .ilp-related-grid .ilp-tour-card h3 {
+  color: #FFFFFF !important;
+}
+.ilp-single-page .ilp-related-grid .ilp-tour-card p {
+  color: rgba(237, 237, 230, 0.72) !important;
+}
+.ilp-single-page .ilp-related-grid .ilp-tour-card .ilp-tour-price {
+  color: #E3C565 !important;
+}
+.ilp-single-page .ilp-related-grid .ilp-tour-card .ilp-tour-link {
+  color: #C9A227 !important;
+}
+.ilp-single-page .ilp-aside-note,
+.ilp-single-page .ilp-related-note {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+
+/* =========================================================
+   15. TOUR PAGE — TEMPLATE B (.ilp-post-page)
+   ========================================================= */
+.ilp-post-page {
+  background-color: #0D0E0D !important;
+  color: #EDEDE6 !important;
+}
+.ilp-post-page h1 {
+  color: #FFFFFF !important;
+}
+.ilp-post-page h2 {
+  color: #FFFFFF !important;
+}
+.ilp-post-page h2::after {
+  background: #C9A227 !important;
+}
+.ilp-post-page h3 {
+  color: #FFFFFF !important;
+}
+.ilp-post-page .ilp-post-sub {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+.ilp-post-page .ilp-post-breadcrumb a {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+.ilp-post-page .ilp-post-breadcrumb a:hover {
+  color: #C9A227 !important;
+}
+.ilp-post-page .ilp-post-breadcrumb .current {
+  color: #EDEDE6 !important;
+}
+.ilp-post-page .ilp-post-meta-bar {
+  background: #161816 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+.ilp-post-page .ilp-post-meta-bar span {
+  color: rgba(237, 237, 230, 0.72) !important;
+}
+.ilp-post-page .ilp-post-meta-bar b {
+  color: #E3C565 !important;
+}
+.ilp-post-page .ilp-post-gallery {
+  background: #161816 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 14px !important;
+}
+.ilp-post-page .ilp-content-section h2,
+.ilp-post-page .ilp-content-section h3 {
+  color: #FFFFFF !important;
+}
+.ilp-post-page .ilp-content-section p,
+.ilp-post-page .ilp-content-section li {
+  color: #EDEDE6 !important;
+}
+.ilp-post-page .ilp-content-section a {
+  color: #C9A227 !important;
+}
+.ilp-post-page .ilp-included li,
+.ilp-post-page .ilp-excluded li {
+  color: #EDEDE6 !important;
+}
+.ilp-post-page .ilp-included li::before {
+  color: #7ED491 !important;
+}
+.ilp-post-page .ilp-excluded li::before {
+  color: #F08080 !important;
+}
+.ilp-post-page .ilp-aside {
+  background: #161816 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35) !important;
+}
+.ilp-post-page .ilp-aside h3 {
+  color: #FFFFFF !important;
+  border-bottom-color: rgba(255, 255, 255, 0.09) !important;
+}
+.ilp-post-page .ilp-aside h3::before {
+  background: #C9A227 !important;
+}
+.ilp-post-page .ilp-aside .ilp-fact-row {
+  background: #1D201D !important;
+  border-radius: 8px !important;
+}
+.ilp-post-page .ilp-aside .ilp-fact-row span {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+.ilp-post-page .ilp-aside .ilp-fact-row strong {
+  color: #EDEDE6 !important;
+}
+.ilp-post-page .ilp-aside p {
+  color: rgba(237, 237, 230, 0.72) !important;
+}
+.ilp-post-page .ilp-aside .ilp-book-link {
+  background: #C9A227 !important;
+  color: #141715 !important;
+}
+.ilp-post-page .ilp-aside .ilp-book-link:hover {
+  background: #E3C565 !important;
+  color: #141715 !important;
+}
+.ilp-post-page .ilp-aside .ilp-wa-link {
+  background: #25D366 !important;
+  color: #FFFFFF !important;
+}
+.ilp-post-page .ilp-aside .ilp-wa-link:hover {
+  background: #1DA851 !important;
+  color: #FFFFFF !important;
+}
+.ilp-post-page .ilp-fact-row {
+  background: #1D201D !important;
+  border-radius: 8px !important;
+}
+.ilp-post-page .ilp-fact-row span {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+.ilp-post-page .ilp-fact-row strong {
+  color: #EDEDE6 !important;
+}
+.ilp-post-page .ilp-post-note {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+.ilp-post-page .ilp-post-note a {
+  color: #C9A227 !important;
+}
+.ilp-post-page .ilp-post-meta,
+.ilp-post-page .ilp-post-date {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+.ilp-post-page .ilp-post-category {
+  background: rgba(201, 162, 39, 0.14) !important;
+  color: #E3C565 !important;
+}
+.ilp-post-page .ilp-post-excerpt {
+  color: rgba(237, 237, 230, 0.72) !important;
+}
+.ilp-post-page .ilp-post-btn-primary {
+  background: #C9A227 !important;
+  color: #141715 !important;
+}
+.ilp-post-page .ilp-post-btn-primary:hover {
+  background: #E3C565 !important;
+  color: #141715 !important;
+}
+.ilp-post-page .ilp-post-btn-ghost {
+  border-color: #C9A227 !important;
+  color: #C9A227 !important;
+}
+.ilp-post-page .ilp-post-btn-ghost:hover {
+  background: rgba(201, 162, 39, 0.12) !important;
+  color: #E3C565 !important;
+}
+.ilp-post-page .ilp-form-status {
+  color: rgba(237, 237, 230, 0.85) !important;
+}
+
+/* =========================================================
+   16. PRICE TABLES, ROUTE MAPS, STARTING-FROM, SIDEBAR BTNS
+   ========================================================= */
+.ilp-price-table-wrap {
+  background: #161816 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35) !important;
+}
+.ilp-price-table {
+  background: transparent !important;
+  color: #EDEDE6 !important;
+}
+.ilp-price-table thead th {
+  background: #141715 !important;
+  color: #FFFFFF !important;
+  border-bottom-color: rgba(201, 162, 39, 0.28) !important;
+}
+.ilp-price-table thead th:last-child {
+  color: #E3C565 !important;
+}
+.ilp-price-table tbody tr:nth-child(even) td {
+  background: #1A1D1A !important;
+}
+.ilp-price-table tbody td {
+  background: transparent !important;
+  color: #EDEDE6 !important;
+  border-bottom-color: rgba(255, 255, 255, 0.09) !important;
+}
+.ilp-price-table tbody td.price {
+  color: #E3C565 !important;
+}
+.ilp-starting-from {
+  background: #161816 !important;
+  border-left-color: #C9A227 !important;
+  border-radius: 0 12px 12px 0 !important;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35) !important;
+}
+.ilp-starting-from .ilp-starting-from-label {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+.ilp-starting-from .ilp-starting-from-price {
+  color: #E3C565 !important;
+}
+.ilp-starting-from .ilp-starting-from-price small {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+.ilp-route-map {
+  background: #161816 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35) !important;
+}
+.ilp-route-map iframe {
+  border-radius: 14px !important;
+}
+.ilp-free-cancel {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+.ilp-btn-book {
+  background: #C9A227 !important;
+  color: #141715 !important;
+}
+.ilp-btn-book:hover {
+  background: #E3C565 !important;
+  color: #141715 !important;
+}
+.ilp-btn-wa {
+  background: #25D366 !important;
+  color: #FFFFFF !important;
+}
+.ilp-btn-wa:hover {
+  background: #1DA851 !important;
+  color: #FFFFFF !important;
+}
+
+/* =========================================================
+   17. BOOKING FORMS (template A res-*, template B post-*,
+   contact ct-*, home dark-form) + status boxes
+   ========================================================= */
+.ilp-reservation-section {
+  background: #101211 !important;
+  border-top-color: #C9A227 !important;
+}
+.ilp-reservation-section h2 {
+  color: #FFFFFF !important;
+}
+.ilp-res-eyebrow {
+  color: #C9A227 !important;
+}
+.ilp-res-subtitle {
+  color: rgba(237, 237, 230, 0.72) !important;
+}
+.ilp-res-card {
+  background: #161816 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.5) !important;
+}
+.ilp-res-field label {
+  color: rgba(237, 237, 230, 0.85) !important;
+}
+.ilp-res-field input,
+.ilp-res-field select,
+.ilp-res-field textarea {
+  background: #1D201D !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+.ilp-res-field input:focus,
+.ilp-res-field select:focus,
+.ilp-res-field textarea:focus {
+  border-color: #C9A227 !important;
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.18) !important;
+}
+.ilp-res-field input::placeholder,
+.ilp-res-field textarea::placeholder {
+  color: rgba(237, 237, 230, 0.45) !important;
+}
+.ilp-res-price {
+  background: #1D201D !important;
+  border-left-color: #C9A227 !important;
+  color: #E3C565 !important;
+}
+.ilp-res-price strong {
+  color: #E3C565 !important;
+}
+.ilp-res-submit {
+  background: #C9A227 !important;
+  color: #141715 !important;
+}
+.ilp-res-submit:hover {
+  background: #E3C565 !important;
+  color: #141715 !important;
+}
+.ilp-post-form {
+  background: #161816 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.5) !important;
+}
+.ilp-post-form h2 {
+  color: #FFFFFF !important;
+}
+.ilp-post-form p {
+  color: rgba(237, 237, 230, 0.72) !important;
+}
+.ilp-post-field label {
+  color: rgba(237, 237, 230, 0.85) !important;
+}
+.ilp-post-field input,
+.ilp-post-field select,
+.ilp-post-field textarea {
+  background: #1D201D !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+.ilp-post-field input:focus,
+.ilp-post-field select:focus,
+.ilp-post-field textarea:focus {
+  border-color: #C9A227 !important;
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.18) !important;
+}
+.ilp-post-field input::placeholder,
+.ilp-post-field textarea::placeholder {
+  color: rgba(237, 237, 230, 0.45) !important;
+}
+.ilp-post-price-box {
+  background: #1D201D !important;
+  border: 1px solid rgba(201, 162, 39, 0.28) !important;
+}
+.ilp-post-price-box .ilp-post-price-label {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+.ilp-post-price-box .ilp-post-price-value {
+  color: #E3C565 !important;
+}
+.ilp-post-submit {
+  background: #C9A227 !important;
+  color: #141715 !important;
+}
+.ilp-post-submit:hover {
+  background: #E3C565 !important;
+  color: #141715 !important;
+}
+.ilp-ct-submit {
+  background: #C9A227 !important;
+  color: #141715 !important;
+}
+.ilp-ct-submit:hover {
+  background: #E3C565 !important;
+  color: #141715 !important;
+}
+.ilp-dark-submit {
+  background: #C9A227 !important;
+  color: #141715 !important;
+}
+.ilp-dark-submit:hover {
+  background: #E3C565 !important;
+  color: #141715 !important;
+}
+.ilp-form-status {
+  color: rgba(237, 237, 230, 0.85) !important;
+}
+.ilp-form-status a {
+  color: #E3C565 !important;
+}
+#bk-price-display {
+  color: #E3C565 !important;
+}
+/* Success / error status colours are set by JS inline
+   (#2e7d32 / #c62828); on dark they stay dim but readable,
+   and the distinction is deliberately preserved. */
+
+/* =========================================================
+   18. CONTACT PAGE (.ilp-ct-page)
+   ========================================================= */
+.ilp-ct-page {
+  background-color: #0D0E0D !important;
+  color: #EDEDE6 !important;
+}
+.ilp-ct-page h1,
+.ilp-ct-page h2 {
+  color: #FFFFFF !important;
+}
+.ilp-ct-page .ilp-ct-eyebrow {
+  color: #C9A227 !important;
+}
+.ilp-ct-page .ilp-ct-subtitle {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+.ilp-ct-info {
+  background: #141715 !important;
+  border: 1px solid rgba(201, 162, 39, 0.28) !important;
+}
+.ilp-ct-info h2 {
+  color: #FFFFFF !important;
+}
+.ilp-ct-info p {
+  color: rgba(237, 237, 230, 0.72) !important;
+}
+.ilp-ct-info-item span {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+.ilp-ct-info-item strong {
+  color: #EDEDE6 !important;
+}
+.ilp-ct-info-item a {
+  color: #E3C565 !important;
+}
+.ilp-ct-wa-btn {
+  background: #25D366 !important;
+  color: #FFFFFF !important;
+}
+.ilp-ct-wa-btn:hover {
+  background: #1DA851 !important;
+  color: #FFFFFF !important;
+}
+.ilp-ct-hours {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+.ilp-ct-map {
+  border-color: rgba(255, 255, 255, 0.09) !important;
+}
+.ilp-ct-form-card {
+  background: #161816 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.5) !important;
+}
+.ilp-ct-form-card h2 {
+  color: #FFFFFF !important;
+}
+.ilp-ct-field label {
+  color: rgba(237, 237, 230, 0.85) !important;
+}
+.ilp-ct-field input,
+.ilp-ct-field select,
+.ilp-ct-field textarea {
+  background: #1D201D !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+.ilp-ct-field input:focus,
+.ilp-ct-field select:focus,
+.ilp-ct-field textarea:focus {
+  border-color: #C9A227 !important;
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.18) !important;
+}
+.ilp-ct-field input::placeholder,
+.ilp-ct-field textarea::placeholder {
+  color: rgba(237, 237, 230, 0.45) !important;
+}
+
+/* =========================================================
+   19. ABOUT PAGE (.ilp-about-page)
+   ========================================================= */
+.ilp-about-page {
+  background-color: #0D0E0D !important;
+  color: #EDEDE6 !important;
+}
+.ilp-about-page h1,
+.ilp-about-page h2 {
+  color: #FFFFFF !important;
+}
+.ilp-about-page .ilp-about-eyebrow {
+  color: #C9A227 !important;
+}
+.ilp-about-page .ilp-about-subtitle {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+.ilp-about-page .ilp-about-intro {
+  background: #161816 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35) !important;
+}
+.ilp-about-page .ilp-about-intro p {
+  color: rgba(237, 237, 230, 0.78) !important;
+}
+.ilp-about-page .ilp-about-intro h2,
+.ilp-about-page .ilp-about-intro h3 {
+  color: #FFFFFF !important;
+}
+.ilp-about-page .ilp-founder-card {
+  background: #161816 !important;
+  border: 1px solid rgba(201, 162, 39, 0.28) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.5) !important;
+}
+.ilp-about-page .ilp-founder-card h2 {
+  color: #FFFFFF !important;
+}
+.ilp-about-page .ilp-founder-card p {
+  color: rgba(237, 237, 230, 0.78) !important;
+}
+.ilp-about-page .ilp-founder-facts {
+  background: #1D201D !important;
+  border-left-color: #C9A227 !important;
+  border-radius: 0 12px 12px 0 !important;
+}
+.ilp-about-page .ilp-founder-facts li,
+.ilp-about-page .ilp-founder-facts span {
+  color: rgba(237, 237, 230, 0.72) !important;
+}
+.ilp-about-page .ilp-founder-facts strong {
+  color: #EDEDE6 !important;
+}
+.ilp-about-page .ilp-showcase-frame {
+  background: #161816 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 14px !important;
+}
+.ilp-about-page .ilp-showcase-frame p {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+.ilp-about-page .ilp-portrait-frame {
+  background: #161816 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 14px !important;
+}
+.ilp-about-page .ilp-feature-card {
+  background: #161816 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 14px !important;
+}
+.ilp-about-page .ilp-feature-card:hover {
+  border-color: rgba(201, 162, 39, 0.35) !important;
+}
+.ilp-about-page .ilp-feature-card h3 {
+  color: #FFFFFF !important;
+}
+.ilp-about-page .ilp-feature-card p {
+  color: rgba(237, 237, 230, 0.72) !important;
+}
+.ilp-about-page .ilp-feature-card h2 {
+  color: #FFFFFF !important;
+}
+.ilp-about-page .ilp-why-card {
+  background: #161816 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 14px !important;
+}
+.ilp-about-page .ilp-why-card:hover {
+  border-color: rgba(201, 162, 39, 0.35) !important;
+}
+.ilp-about-page .ilp-why-card h3 {
+  color: #FFFFFF !important;
+}
+.ilp-about-page .ilp-why-card p {
+  color: rgba(237, 237, 230, 0.72) !important;
+}
+.ilp-about-page .ilp-why-icon {
+  color: #C9A227 !important;
+}
+.ilp-about-page .ilp-cta-band {
+  background: #141715 !important;
+  border-top-color: #C9A227 !important;
+}
+.ilp-about-page .ilp-cta-band h2 {
+  color: #FFFFFF !important;
+}
+.ilp-about-page .ilp-cta-band p {
+  color: rgba(237, 237, 230, 0.72) !important;
+}
+.ilp-about-page .ilp-cta-btn {
+  background: #C9A227 !important;
+  color: #141715 !important;
+}
+.ilp-about-page .ilp-cta-btn:hover {
+  background: #E3C565 !important;
+  color: #141715 !important;
+}
+.ilp-about-page .ilp-action-btn {
+  background: #C9A227 !important;
+  color: #141715 !important;
+}
+.ilp-about-page .ilp-action-btn:hover {
+  background: #E3C565 !important;
+  color: #141715 !important;
+}
+.ilp-about-page .ilp-about-intro a {
+  color: #C9A227 !important;
+}
+
+/* =========================================================
+   20. BLOG PAGE (.ilp-blog-page) + READER MODAL
+   ========================================================= */
+.ilp-blog-page {
+  background-color: #0D0E0D !important;
+  color: #EDEDE6 !important;
+}
+.ilp-blog-page h1 {
+  color: #FFFFFF !important;
+}
+.ilp-blog-page .ilp-blog-eyebrow {
+  color: #C9A227 !important;
+}
+.ilp-blog-page .ilp-blog-subtitle {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+.ilp-blog-page .ilp-featured-card {
+  background: #161816 !important;
+  border: 1px solid rgba(201, 162, 39, 0.28) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.5) !important;
+}
+.ilp-blog-page .ilp-featured-card h2 {
+  color: #FFFFFF !important;
+}
+.ilp-blog-page .ilp-featured-card p {
+  color: rgba(237, 237, 230, 0.72) !important;
+}
+.ilp-blog-page .ilp-featured-card .ilp-blog-date {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+.ilp-blog-page .ilp-blog-card {
+  background: #161816 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35) !important;
+}
+.ilp-blog-page .ilp-blog-card:hover {
+  border-color: rgba(201, 162, 39, 0.35) !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55) !important;
+}
+.ilp-blog-page .ilp-blog-card h2 {
+  color: #FFFFFF !important;
+}
+.ilp-blog-page .ilp-blog-card h2 a {
+  color: #FFFFFF !important;
+}
+.ilp-blog-page .ilp-blog-card h2 a:hover {
+  color: #C9A227 !important;
+}
+.ilp-blog-page .ilp-blog-card p {
+  color: rgba(237, 237, 230, 0.72) !important;
+}
+.ilp-blog-page .ilp-blog-card .ilp-blog-date {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+.ilp-blog-page .ilp-read-btn {
+  background: #C9A227 !important;
+  color: #141715 !important;
+}
+.ilp-blog-page .ilp-read-btn:hover {
+  background: #E3C565 !important;
+  color: #141715 !important;
+}
+.ilp-blog-page .ilp-filter-btn {
+  background: #161816 !important;
+  color: rgba(237, 237, 230, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+.ilp-blog-page .ilp-filter-btn:hover,
+.ilp-blog-page .ilp-filter-btn.active {
+  background: #C9A227 !important;
+  color: #141715 !important;
+  border-color: #C9A227 !important;
+}
+.ilp-modal {
+  background: rgba(0, 0, 0, 0.82) !important;
+}
+.ilp-modal-box {
+  background: #161816 !important;
+  border: 1px solid rgba(201, 162, 39, 0.28) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7) !important;
+}
+.ilp-modal-box h2 {
+  color: #FFFFFF !important;
+}
+.ilp-modal-box p {
+  color: #EDEDE6 !important;
+}
+.ilp-modal-box .ilp-modal-date {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+.ilp-modal-close {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #EDEDE6 !important;
+}
+.ilp-modal-close:hover {
+  background: #C9A227 !important;
+  color: #141715 !important;
+}
+.ilp-modal-caption {
+  color: rgba(237, 237, 230, 0.62) !important;
+}
+.ilp-modal-nav button {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #EDEDE6 !important;
+}
+.ilp-modal-nav button:hover {
+  background: #C9A227 !important;
+  color: #141715 !important;
+}
+
+/* =========================================================
+   21. FOOTER (.ilp-footer)
+   KEEPS the white brand-logo tiles (.ilp-ft-brand-box,
+   .ilp-logo-card) — TripAdvisor / Viator / Amur logos are
+   designed for a white tile and would be unreadable on dark.
+   ========================================================= */
+.ilp-footer {
+  background: #0D0E0D !important;
+  color: rgba(237, 237, 230, 0.72) !important;
+}
+.ilp-footer::before {
+  background: linear-gradient(90deg, rgba(201, 162, 39, 0), #C9A227, rgba(201, 162, 39, 0)) !important;
+}
+.ilp-footer h3 {
+  color: #FFFFFF !important;
+}
+.ilp-footer p {
+  color: rgba(237, 237, 230, 0.72) !important;
+}
+.ilp-footer a {
+  color: rgba(237, 237, 230, 0.72) !important;
+}
+.ilp-footer a:hover {
+  color: #C9A227 !important;
+}
+.ilp-footer .ilp-ft-social a {
+  background: #1D201D !important;
+  color: #EDEDE6 !important;
+}
+.ilp-footer .ilp-ft-social a:hover {
+  background: #C9A227 !important;
+  color: #141715 !important;
+}
+.ilp-footer .ilp-ft-contact-link {
+  color: rgba(237, 237, 230, 0.72) !important;
+}
+.ilp-footer .ilp-ft-contact-link:hover {
+  color: #C9A227 !important;
+}
+.ilp-footer .ilp-ft-bottom {
+  border-top-color: rgba(255, 255, 255, 0.09) !important;
+  color: rgba(237, 237, 230, 0.5) !important;
+}
+.ilp-footer .ilp-ft-brand-box {
+  background: #FFFFFF !important;
+}
+.ilp-footer .ilp-logo-card {
+  background: #FFFFFF !important;
+}
+.ilp-footer .ilp-logo-card p {
+  color: rgba(237, 237, 230, 0.72) !important;
+}
+.ilp-footer .ilp-logo-card a {
+  color: #C9A227 !important;
+}
+.ilp-footer .ilp-logo-card .ilp-logo-cta {
+  color: #C9A227 !important;
+}
+.ilp-footer .ilp-logo-card .ilp-logo-cta:hover {
+  color: #A67C00 !important;
+}
+
+/* =========================================================
+   22. GALLERIES + VIDEO CTA (shared)
+   Arrows/dots are gold-on-dark by variable; this only adds
+   a subtle frame and a visible active-dot glow.
+   ========================================================= */
+.ilp-post-gallery,
+.ilp-gallery {
+  background: #161816 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+.ilp-post-nav {
+  background: rgba(13, 14, 13, 0.72) !important;
+  border: 1px solid rgba(201, 162, 39, 0.5) !important;
+  color: #C9A227 !important;
+}
+.ilp-post-nav:hover {
+  background: #C9A227 !important;
+  color: #141715 !important;
+}
+.ilp-post-dot {
+  background: rgba(255, 255, 255, 0.4) !important;
+}
+.ilp-post-dot.active {
+  background: #C9A227 !important;
+  box-shadow: 0 0 8px rgba(201, 162, 39, 0.6) !important;
+}
+.ilp-gal-btn {
+  background: rgba(13, 14, 13, 0.72) !important;
+  border: 1px solid rgba(201, 162, 39, 0.5) !important;
+  color: #C9A227 !important;
+}
+.ilp-gal-btn:hover {
+  background: #C9A227 !important;
+  color: #141715 !important;
+}
+.ilp-gal-dot {
+  background: rgba(255, 255, 255, 0.4) !important;
+}
+.ilp-gal-dot.active {
+  background: #C9A227 !important;
+  box-shadow: 0 0 8px rgba(201, 162, 39, 0.6) !important;
+}
+.ilp-ilt-single-video {
+  background: #161816 !important;
+}
+.ilp-ilt-single-video h2 {
+  color: #FFFFFF !important;
+}
+.ilp-ilt-single-video p {
+  color: rgba(237, 237, 230, 0.72) !important;
+}
+.ilp-ilt-single-video .ilt-video-btn {
+  background: #C9A227 !important;
+  color: #141715 !important;
+}
+.ilp-ilt-single-video .ilt-video-btn:hover {
+  background: #E3C565 !important;
+  color: #141715 !important;
+}
+
+/* =========================================================
+   23. DELIBERATELY UNTOUCHED
+   - .side_gb_nav / .ilp-drawer-* / .ilp-menu-overlay /
+     .ilp-burger / .toggle-menu button.gb_toggle — the left
+     slide-in drawer menu is already black+gold; the gold-pill
+     Menu button keeps its own injected styling.
+   - All <img> / <video> / <iframe> content (photos, hero
+     video, Google Map tiles) — never recoloured or filtered.
+   - .ilp-ft-brand-box / .ilp-logo-card — white brand tiles
+     (see section 21 note).
+   - .ilp-form-status success/error colours are set by JS
+     inline and keep their meaning.
+   ========================================================= */
