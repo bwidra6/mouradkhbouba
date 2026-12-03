@@ -2261,3 +2261,27 @@ h2.entry-title a:hover {
   height: 180px !important;
   object-fit: cover !important;
 }
+
+/* =========================================================
+   V3 FIXES — 2026-12-03 (pilot re-check)
+   ========================================================= */
+
+/* I. Template-A booking form (#ilpBookingForm, 22 excursion pages):
+   its fields are BARE label+input pairs — there is no .ilp-res-field
+   wrapper, so the v2 rule matched nothing. Target the form directly. */
+#ilpBookingForm input,
+#ilpBookingForm select,
+#ilpBookingForm textarea {
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* J. Intro map frame — let the image set the height (was a fixed
+   570px container, so a landscape map letterboxed with ~100px of
+   empty dark space above and below). */
+.ilp-home .ilp-intro-image {
+  height: auto !important;
+}
+.ilp-home .ilp-intro-image img {
+  height: auto !important;
+}
