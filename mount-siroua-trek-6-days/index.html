@@ -179,6 +179,27 @@ margin-top:-100px
 
 }
 </style>
+
+<style>
+/* Premium typography — Playfair Display headings + Jost body (2026-12-03) */
+body, body p, body li, body td, body th, body input, body select, body textarea, body button, body a {
+  font-family: 'Jost', 'Lexend', sans-serif !important;
+}
+body h1, body h2, body h3, body h4, body h5, body h6 {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif !important;
+}
+.ilp-content-section { max-width: 760px; margin: 0 auto 42px; padding: 0 20px; text-align: left; }
+.ilp-content-section h2 { font-size: clamp(26px, 3.4vw, 34px); font-weight: 700; color: #141715; margin: 0 0 16px; line-height: 1.25; }
+.ilp-content-section h3 { font-size: clamp(20px, 2.6vw, 24px); font-weight: 700; color: #141715; margin: 26px 0 10px; line-height: 1.3; }
+.ilp-content-section p, .ilp-content-section li { font-size: 17px; line-height: 1.8; color: #1F2A37; margin: 0 0 14px; }
+.ilp-content-section ul, .ilp-content-section ol { margin: 0 0 16px; padding-left: 22px; }
+.ilp-day-label { font-size: 12px !important; font-weight: 700 !important; text-transform: uppercase; letter-spacing: 2.5px; color: #C9A227 !important; margin: 0 0 6px !important; }
+@media (max-width: 640px) {
+  .ilp-content-section { padding: 0 18px; }
+  .ilp-content-section p, .ilp-content-section li { font-size: 16px; line-height: 1.75; }
+}
+</style>
+
 </head>
 
 <body class="wp-singular post-template post-template-elementor_header_footer single single-post postid-1397 single-format-standard wp-custom-logo wp-embed-responsive wp-theme-tour-travel-package ally-default global-layout-right-sidebar slider-disabled elementor-default elementor-template-full-width elementor-kit-16 elementor-page elementor-page-1397">
@@ -838,7 +859,7 @@ function ilpMoveSlide(dir) {
   ilpGoToSlide(ilpSlideIndex + dir);
 }
 </script><!-- OVERVIEW --></p>
-<section>
+<section class="ilp-content-section"
 <h2>Tour Overview</h2>
 <p>
             Located between the High Atlas and the Anti-Atlas, the Siroua Massif offers a remarkable combination of volcanic landscapes, rugged cliffs, vast plateaus and green mountain valleys. This six-day trekking adventure takes you through traditional Berber villages, cultivated plateaus and beautiful valleys.
@@ -856,7 +877,7 @@ function ilpMoveSlide(dir) {
               Guesthouse &amp; Camping<br />
         </section>
 <p>        <!-- HIGHLIGHTS --></p>
-<section>
+<section class="ilp-content-section"
 <h2>Tour Highlights</h2>
 <ul>
 <li>Ascend Mount Siroua Summit (3,305 m) with panoramic views of Toubkal, Jebel Saghro, and Jebel Bani</li>
@@ -867,7 +888,7 @@ function ilpMoveSlide(dir) {
 </ul>
 </section>
 <p>        <!-- DAY-BY-DAY ITINERARY --></p>
-<section>
+<section class="ilp-content-section"
 <h2>Detailed Day-by-Day Itinerary</h2>
 <h3>Day 1: Marrakech – Tizi N’Tichka Pass – Tamlakout – Tamazirt</h3>
 <p>
@@ -901,7 +922,7 @@ function ilpMoveSlide(dir) {
 <p>            Return by vehicle via Tizi N’Test Pass &amp; Asni | End of the trek: Marrakech<br />
         </section>
 <p>        <!-- INCLUDED & EXCLUDED --></p>
-<section>
+<section class="ilp-content-section"
 <h2>Included &amp; Not Included</h2>
 <h3>✅ What&#8217;s Included</h3>
 <ul>

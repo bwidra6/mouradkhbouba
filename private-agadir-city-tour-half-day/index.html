@@ -179,6 +179,27 @@ margin-top:-100px
 
 }
 </style>
+
+<style>
+/* Premium typography — Playfair Display headings + Jost body (2026-12-03) */
+body, body p, body li, body td, body th, body input, body select, body textarea, body button, body a {
+  font-family: 'Jost', 'Lexend', sans-serif !important;
+}
+body h1, body h2, body h3, body h4, body h5, body h6 {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif !important;
+}
+.ilp-content-section { max-width: 760px; margin: 0 auto 42px; padding: 0 20px; text-align: left; }
+.ilp-content-section h2 { font-size: clamp(26px, 3.4vw, 34px); font-weight: 700; color: #141715; margin: 0 0 16px; line-height: 1.25; }
+.ilp-content-section h3 { font-size: clamp(20px, 2.6vw, 24px); font-weight: 700; color: #141715; margin: 26px 0 10px; line-height: 1.3; }
+.ilp-content-section p, .ilp-content-section li { font-size: 17px; line-height: 1.8; color: #1F2A37; margin: 0 0 14px; }
+.ilp-content-section ul, .ilp-content-section ol { margin: 0 0 16px; padding-left: 22px; }
+.ilp-day-label { font-size: 12px !important; font-weight: 700 !important; text-transform: uppercase; letter-spacing: 2.5px; color: #C9A227 !important; margin: 0 0 6px !important; }
+@media (max-width: 640px) {
+  .ilp-content-section { padding: 0 18px; }
+  .ilp-content-section p, .ilp-content-section li { font-size: 16px; line-height: 1.75; }
+}
+</style>
+
 </head>
 
 <body class="wp-singular post-template post-template-elementor_header_footer single single-post postid-1523 single-format-standard wp-custom-logo wp-embed-responsive wp-theme-tour-travel-package ally-default global-layout-right-sidebar slider-disabled elementor-default elementor-template-full-width elementor-kit-16 elementor-page elementor-page-1523">
@@ -834,7 +855,7 @@ function ilpMoveSlide(dir) {
   ilpGoToSlide(ilpSlideIndex + dir);
 }
 </script><!-- OVERVIEW --></p>
-<section>
+<section class="ilp-content-section"
 <h2>Excursion Overview</h2>
 <p>
             Discover the Pearl of Southern Morocco on a fully private city tour designed for travelers who value authenticity and comfort. With a passionate, licensed local guide by your side, explore Agadir’s cultural landmarks, historical highlights, and scenic coastal beauty at your own pace.
@@ -852,7 +873,7 @@ function ilpMoveSlide(dir) {
               Passionate, licensed local guide<br />
         </section>
 <p>        <!-- VISIT PROGRAM LIST --></p>
-<section>
+<section class="ilp-content-section"
 <h2>Visit Program</h2>
 <ul>
 <li>Souk El Had — Agadir’s famous bustling traditional market</li>
@@ -867,7 +888,7 @@ function ilpMoveSlide(dir) {
 </ul>
 </section>
 <p>        <!-- STEP-BY-STEP FLOW --></p>
-<section>
+<section class="ilp-content-section"
 <h2>City Tour Highlights Breakdown</h2>
 <h3>Part 1 · Agadir Oufella Kasbah, Port Panorama &amp; Marina</h3>
 <p>
@@ -883,7 +904,7 @@ function ilpMoveSlide(dir) {
             </p>
 </section>
 <p>        <!-- INCLUDED & EXCLUDED --></p>
-<section>
+<section class="ilp-content-section"
 <h2>Included &amp; Not Included</h2>
 <h3>✅ What&#8217;s Included</h3>
 <ul>
