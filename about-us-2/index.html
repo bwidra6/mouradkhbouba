@@ -717,6 +717,11 @@ a.ilp-contact-row:hover {
     padding: 26px 18px;
   }
 }
+
+/* In the Field media: show the whole video/photo, never a cropped slice */
+.ilp-showcase-frame video { object-fit: contain !important; }
+.ilp-portrait-frame { max-width: 520px !important; height: auto !important; margin: 0 auto 24px !important; }
+.ilp-portrait-frame img { height: auto !important; width: 100% !important; object-fit: contain !important; }
 </style>
 <p>    <!-- HERO --></p>
 <header>
