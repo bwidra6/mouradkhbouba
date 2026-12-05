@@ -53,7 +53,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <link rel='stylesheet' id='dashicons-css' href='../wp-includes/css/dashicons.min.css' media='all' />
 <link rel='stylesheet' id='bootstrap-style-css' href='../wp-content/themes/tour-travel-package/css/bootstrap.css' media='all' />
 <link rel='stylesheet' id='tour-travel-package-style-css' href='../wp-content/themes/tour-travel-package/style.css' media='all' />
-<link rel='stylesheet' id='ilp-redesign-dark-css' href='../wp-content/themes/tour-travel-package/redesign-dark.css?v=5' media='all' />
+<link rel='stylesheet' id='ilp-redesign-dark-css' href='../wp-content/themes/tour-travel-package/redesign-dark.css?v=6' media='all' />
 <style id="tour-travel-package-style-inline-css">
 :root {--primary-color: #C9A227!important;}.site-footer{text-align: center !important;}
 	@media screen and (max-width:575px) {
@@ -600,10 +600,43 @@ margin-top:-100px
     </header>
 
     <!-- TOURS GRID -->
-    <div class="ilp-tours-grid">
+    
+  <!-- TRIP FILTERS -->
+  <div class="ilp-filters" id="ilpFilters">
+    <div class="ilp-filter-group" data-filter="type">
+      <span class="ilp-filter-label">Trip type</span>
+      <button type="button" class="ilp-filter-pill is-active" data-value="all">All trips</button>
+      <button type="button" class="ilp-filter-pill" data-value="multi">Multi-day</button>
+      <button type="button" class="ilp-filter-pill" data-value="day">Day trip</button>
+    </div>
+    <div class="ilp-filter-group" data-filter="dur">
+      <span class="ilp-filter-label">Duration</span>
+      <button type="button" class="ilp-filter-pill is-active" data-value="all">Any</button>
+      <button type="button" class="ilp-filter-pill" data-value="1">1 day</button>
+      <button type="button" class="ilp-filter-pill" data-value="2-3">2&ndash;3 days</button>
+      <button type="button" class="ilp-filter-pill" data-value="4-5">4&ndash;5 days</button>
+      <button type="button" class="ilp-filter-pill" data-value="6+">6+ days</button>
+    </div>
+    <div class="ilp-filter-group" data-filter="price">
+      <span class="ilp-filter-label">Price</span>
+      <button type="button" class="ilp-filter-pill is-active" data-value="all">Any</button>
+      <button type="button" class="ilp-filter-pill" data-value="u100">Under &euro;100</button>
+      <button type="button" class="ilp-filter-pill" data-value="100-299">&euro;100&ndash;&euro;299</button>
+      <button type="button" class="ilp-filter-pill" data-value="300-499">&euro;300&ndash;&euro;499</button>
+      <button type="button" class="ilp-filter-pill" data-value="500+">&euro;500+</button>
+      <button type="button" class="ilp-filter-pill" data-value="request">Price on request</button>
+    </div>
+    <div class="ilp-filter-meta">
+      <span class="ilp-filter-count" id="ilpFilterCount"></span>
+      <button type="button" class="ilp-filter-clear" id="ilpFilterClear" hidden>Clear filters &times;</button>
+    </div>
+  </div>
+  <p class="ilp-filter-empty" id="ilpFilterEmpty" hidden>No trips match these filters &mdash; try clearing a filter.</p>
+
+<div class="ilp-tours-grid">
 
       <!-- TREK 1 -->
-      <article class="ilp-tour-card" data-tour-url="https://bwidra6.github.io/mouradkhbouba/bougmez-valley-mgoun-gorges-trek/">
+      <article class="ilp-tour-card" data-type="multi" data-days="6" data-price="" data-tour-url="https://bwidra6.github.io/mouradkhbouba/bougmez-valley-mgoun-gorges-trek/">
         <div class="ilp-tour-thumb">
           <img decoding="async" src="../wp-content/uploads/2026/11/monatgne-magoun.jpg" alt="Bougmez Valley & M’Goun Gorges Trek">
         </div>
@@ -624,7 +657,7 @@ margin-top:-100px
       </article>
 
       <!-- TREK 2 -->
-      <article class="ilp-tour-card" data-tour-url="https://bwidra6.github.io/mouradkhbouba/mgoun-summit-trek/">
+      <article class="ilp-tour-card" data-type="multi" data-days="5" data-price="" data-tour-url="https://bwidra6.github.io/mouradkhbouba/mgoun-summit-trek/">
         <div class="ilp-tour-thumb">
           <img decoding="async" src="../wp-content/uploads/2026/11/mgoun-trek-summit.jpg" alt="M’Goun Summit Trek">
         </div>
@@ -645,7 +678,7 @@ margin-top:-100px
       </article>
 
       <!-- TREK 3 -->
-      <article class="ilp-tour-card" data-tour-url="https://bwidra6.github.io/mouradkhbouba/mgoun-summit-ait-bougmez-trek/">
+      <article class="ilp-tour-card" data-type="multi" data-days="6" data-price="" data-tour-url="https://bwidra6.github.io/mouradkhbouba/mgoun-summit-ait-bougmez-trek/">
         <div class="ilp-tour-thumb">
           <img decoding="async" src="../wp-content/uploads/2026/11/ait-bouguemez-a2.webp" alt="M’Goun Summit & Aït Bougmez Trek">
         </div>
@@ -666,7 +699,7 @@ margin-top:-100px
       </article>
 
       <!-- TREK 4 -->
-      <article class="ilp-tour-card" data-tour-url="https://bwidra6.github.io/mouradkhbouba/ait-bougmez-valley-arous-gorges-trek/">
+      <article class="ilp-tour-card" data-type="multi" data-days="5" data-price="" data-tour-url="https://bwidra6.github.io/mouradkhbouba/ait-bougmez-valley-arous-gorges-trek/">
         <div class="ilp-tour-thumb">
           <img decoding="async" src="../wp-content/uploads/2026/11/ait-bougemz.webp" alt="Aït Bougmez Valley & Arous Gorges Trek">
         </div>
@@ -687,7 +720,7 @@ margin-top:-100px
       </article>
 
       <!-- TREK 5 -->
-      <article class="ilp-tour-card" data-tour-url="https://bwidra6.github.io/mouradkhbouba/ait-bougmez-valley-cultural-village-hike/">
+      <article class="ilp-tour-card" data-type="multi" data-days="4" data-price="" data-tour-url="https://bwidra6.github.io/mouradkhbouba/ait-bougmez-valley-cultural-village-hike/">
         <div class="ilp-tour-thumb">
           <img decoding="async" src="../wp-content/uploads/2026/11/ait-bouguemez-a2.webp" alt="Aït Bougmez Valley Cultural & Village Hike">
         </div>
@@ -708,7 +741,7 @@ margin-top:-100px
       </article>
 
       <!-- TREK 6 -->
-      <article class="ilp-tour-card" data-tour-url="https://bwidra6.github.io/mouradkhbouba/grand-mgoun-massif-traverse-gorges/">
+      <article class="ilp-tour-card" data-type="multi" data-days="7" data-price="" data-tour-url="https://bwidra6.github.io/mouradkhbouba/grand-mgoun-massif-traverse-gorges/">
         <div class="ilp-tour-thumb">
           <img decoding="async" src="../wp-content/uploads/2026/11/mgoun-trip.jpg" alt="Grand M’Goun Massif Traverse & Gorges">
         </div>
@@ -729,7 +762,7 @@ margin-top:-100px
       </article>
 
       <!-- TREK 7 -->
-      <article class="ilp-tour-card" data-tour-url="https://bwidra6.github.io/mouradkhbouba/imilchil-lakes-nomad-highland-trek/">
+      <article class="ilp-tour-card" data-type="multi" data-days="6" data-price="" data-tour-url="https://bwidra6.github.io/mouradkhbouba/imilchil-lakes-nomad-highland-trek/">
         <div class="ilp-tour-thumb">
           <img decoding="async" src="../wp-content/uploads/2026/11/monatgne-magoun.jpg" alt="Imilchil Lakes & Nomad Highland Trek">
         </div>
@@ -750,7 +783,7 @@ margin-top:-100px
       </article>
 
       <!-- TREK 8 -->
-      <article class="ilp-tour-card" data-tour-url="https://bwidra6.github.io/mouradkhbouba/ait-boulli-red-valley-express-trek/">
+      <article class="ilp-tour-card" data-type="multi" data-days="3" data-price="" data-tour-url="https://bwidra6.github.io/mouradkhbouba/ait-boulli-red-valley-express-trek/">
         <div class="ilp-tour-thumb">
           <img decoding="async" src="../wp-content/uploads/2026/11/ait-bougemz.webp" alt="Aït Boulli Red Valley Express Trek">
         </div>
@@ -771,7 +804,7 @@ margin-top:-100px
       </article>
 
       <!-- TREK 9 -->
-      <article class="ilp-tour-card" data-tour-url="https://bwidra6.github.io/mouradkhbouba/valley-of-roses-mgoun-river-trail/">
+      <article class="ilp-tour-card" data-type="multi" data-days="4" data-price="" data-tour-url="https://bwidra6.github.io/mouradkhbouba/valley-of-roses-mgoun-river-trail/">
         <div class="ilp-tour-thumb">
           <img decoding="async" src="../wp-content/uploads/2026/11/mgoun-trip.jpg" alt="Valley of Roses & Mgoun River Trail">
         </div>
@@ -1697,6 +1730,89 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
   });
   var btn = document.querySelector('.gb_toggle');
   if (btn) btn.innerHTML = '<span class="ilp-burger" aria-hidden="true"><span></span><span></span><span></span></span><span class="ilp-menu-label">Menu</span>';
+})();
+</script>
+
+
+<script>
+/* Category-page trip filters — type / duration / price (AND across groups).
+   Works on .ilp-tour-card and .ilp-mk-card. While a filter is active,
+   paginated pages (.ilp-page-content) are all shown and the pagination
+   controls are hidden; clearing restores the page that was active. */
+(function () {
+  var state = { type: 'all', dur: 'all', price: 'all' };
+  var cards = Array.prototype.slice.call(
+    document.querySelectorAll('.ilp-tour-card, .ilp-mk-card'));
+  var countEl = document.getElementById('ilpFilterCount');
+  var clearBtn = document.getElementById('ilpFilterClear');
+  var emptyEl = document.getElementById('ilpFilterEmpty');
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.ilp-page-content'));
+  var pager = document.querySelector('.ilp-pagination-wrap');
+  var activePage = 1;
+  var activeBtn = document.querySelector('.ilp-page-btn.active');
+  if (activeBtn) {
+    var m = /ilp-btn-p(\d+)/.exec(activeBtn.id || '');
+    if (m) activePage = parseInt(m[1], 10);
+  }
+  function durBucket(days) {
+    if (days === '' || days === null) return null;
+    days = parseInt(days, 10);
+    if (days <= 1) return '1';
+    if (days <= 3) return '2-3';
+    if (days <= 5) return '4-5';
+    return '6+';
+  }
+  function priceBucket(price) {
+    if (price === '' || price === null) return 'request';
+    price = parseInt(price, 10);
+    if (price < 100) return 'u100';
+    if (price < 300) return '100-299';
+    if (price < 500) return '300-499';
+    return '500+';
+  }
+  function apply() {
+    var shown = 0;
+    var anyActive = state.type !== 'all' || state.dur !== 'all' || state.price !== 'all';
+    cards.forEach(function (card) {
+      var ok = true;
+      if (state.type !== 'all' && card.dataset.type !== state.type) ok = false;
+      if (ok && state.dur !== 'all' && durBucket(card.dataset.days) !== state.dur) ok = false;
+      if (ok && state.price !== 'all' && priceBucket(card.dataset.price) !== state.price) ok = false;
+      card.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    if (pages.length) {
+      if (anyActive) {
+        pages.forEach(function (p) { p.style.display = 'block'; });
+        if (pager) pager.style.display = 'none';
+      } else {
+        pages.forEach(function (p, i) { p.style.display = (i + 1 === activePage) ? 'block' : 'none'; });
+        if (pager) pager.style.display = '';
+      }
+    }
+    countEl.textContent = 'Showing ' + shown + ' of ' + cards.length + ' trips';
+    emptyEl.hidden = shown !== 0;
+    clearBtn.hidden = !anyActive;
+  }
+  document.querySelectorAll('#ilpFilters .ilp-filter-group').forEach(function (group) {
+    group.addEventListener('click', function (e) {
+      var pill = e.target.closest('.ilp-filter-pill');
+      if (!pill) return;
+      state[group.dataset.filter] = pill.dataset.value;
+      group.querySelectorAll('.ilp-filter-pill').forEach(function (p) {
+        p.classList.toggle('is-active', p === pill);
+      });
+      apply();
+    });
+  });
+  clearBtn.addEventListener('click', function () {
+    state = { type: 'all', dur: 'all', price: 'all' };
+    document.querySelectorAll('#ilpFilters .ilp-filter-pill').forEach(function (p) {
+      p.classList.toggle('is-active', p.dataset.value === 'all');
+    });
+    apply();
+  });
+  apply();
 })();
 </script>
 

@@ -53,7 +53,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <link rel='stylesheet' id='dashicons-css' href='../wp-includes/css/dashicons.min.css' media='all' />
 <link rel='stylesheet' id='bootstrap-style-css' href='../wp-content/themes/tour-travel-package/css/bootstrap.css' media='all' />
 <link rel='stylesheet' id='tour-travel-package-style-css' href='../wp-content/themes/tour-travel-package/style.css' media='all' />
-<link rel='stylesheet' id='ilp-redesign-dark-css' href='../wp-content/themes/tour-travel-package/redesign-dark.css?v=5' media='all' />
+<link rel='stylesheet' id='ilp-redesign-dark-css' href='../wp-content/themes/tour-travel-package/redesign-dark.css?v=6' media='all' />
 <style id="tour-travel-package-style-inline-css">
 :root {--primary-color: #C9A227!important;}.site-footer{text-align: center !important;}
 	@media screen and (max-width:575px) {
@@ -837,11 +837,44 @@ margin-top:-100px
     </header>
 
     <!-- PAGE 1 CONTAINER -->
-    <div id="ilp-page-1" class="ilp-page-content">
+    
+  <!-- TRIP FILTERS -->
+  <div class="ilp-filters" id="ilpFilters">
+    <div class="ilp-filter-group" data-filter="type">
+      <span class="ilp-filter-label">Trip type</span>
+      <button type="button" class="ilp-filter-pill is-active" data-value="all">All trips</button>
+      <button type="button" class="ilp-filter-pill" data-value="multi">Multi-day</button>
+      <button type="button" class="ilp-filter-pill" data-value="day">Day trip</button>
+    </div>
+    <div class="ilp-filter-group" data-filter="dur">
+      <span class="ilp-filter-label">Duration</span>
+      <button type="button" class="ilp-filter-pill is-active" data-value="all">Any</button>
+      <button type="button" class="ilp-filter-pill" data-value="1">1 day</button>
+      <button type="button" class="ilp-filter-pill" data-value="2-3">2&ndash;3 days</button>
+      <button type="button" class="ilp-filter-pill" data-value="4-5">4&ndash;5 days</button>
+      <button type="button" class="ilp-filter-pill" data-value="6+">6+ days</button>
+    </div>
+    <div class="ilp-filter-group" data-filter="price">
+      <span class="ilp-filter-label">Price</span>
+      <button type="button" class="ilp-filter-pill is-active" data-value="all">Any</button>
+      <button type="button" class="ilp-filter-pill" data-value="u100">Under &euro;100</button>
+      <button type="button" class="ilp-filter-pill" data-value="100-299">&euro;100&ndash;&euro;299</button>
+      <button type="button" class="ilp-filter-pill" data-value="300-499">&euro;300&ndash;&euro;499</button>
+      <button type="button" class="ilp-filter-pill" data-value="500+">&euro;500+</button>
+      <button type="button" class="ilp-filter-pill" data-value="request">Price on request</button>
+    </div>
+    <div class="ilp-filter-meta">
+      <span class="ilp-filter-count" id="ilpFilterCount"></span>
+      <button type="button" class="ilp-filter-clear" id="ilpFilterClear" hidden>Clear filters &times;</button>
+    </div>
+  </div>
+  <p class="ilp-filter-empty" id="ilpFilterEmpty" hidden>No trips match these filters &mdash; try clearing a filter.</p>
+
+<div id="ilp-page-1" class="ilp-page-content">
       <div class="ilp-tours-grid">
 
         <!-- TOUR 1: ESSAOUIRA -->
-        <article class="ilp-tour-card">
+        <article class="ilp-tour-card" data-type="day" data-days="1" data-price="">
           <div class="ilp-carousel-container" id="carousel-t1">
             <span class="ilp-tour-badge">Full-Day</span>
             <button class="ilp-carousel-btn prev" onclick="moveSlide('carousel-t1', -1)">❮</button>
@@ -921,7 +954,7 @@ margin-top:-100px
         </article>
 
         <!-- TOUR 2: HISTORICAL MEDINA -->
-        <article class="ilp-tour-card">
+        <article class="ilp-tour-card" data-type="day" data-days="1" data-price="">
           <div class="ilp-carousel-container" id="carousel-t2">
             <span class="ilp-tour-badge">Half-Day</span>
             <button class="ilp-carousel-btn prev" onclick="moveSlide('carousel-t2', -1)">❮</button>
@@ -999,7 +1032,7 @@ margin-top:-100px
         </article>
 
         <!-- TOUR 3: OURIKA VALLEY -->
-        <article class="ilp-tour-card">
+        <article class="ilp-tour-card" data-type="day" data-days="1" data-price="">
           <div class="ilp-carousel-container" id="carousel-t3">
             <span class="ilp-tour-badge">Full-Day</span>
             <button class="ilp-carousel-btn prev" onclick="moveSlide('carousel-t3', -1)">❮</button>
@@ -1077,7 +1110,7 @@ margin-top:-100px
         </article>
 
         <!-- TOUR 4: AGAFAY DESERT -->
-        <article class="ilp-tour-card">
+        <article class="ilp-tour-card" data-type="day" data-days="1" data-price="">
           <div class="ilp-carousel-container" id="carousel-t4">
             <span class="ilp-tour-badge">Sunset / Evening</span>
             <button class="ilp-carousel-btn prev" onclick="moveSlide('carousel-t4', -1)">❮</button>
@@ -1162,7 +1195,7 @@ margin-top:-100px
       <div class="ilp-tours-grid">
 
         <!-- TOUR 5: MAJORELLE & YSL -->
-        <article class="ilp-tour-card">
+        <article class="ilp-tour-card" data-type="day" data-days="1" data-price="">
           <div class="ilp-carousel-container" id="carousel-t5">
             <span class="ilp-tour-badge">Half-Day</span>
             <button class="ilp-carousel-btn prev" onclick="moveSlide('carousel-t5', -1)">❮</button>
@@ -1239,7 +1272,7 @@ margin-top:-100px
         </article>
 
         <!-- TOUR 6: OUZOUD WATERFALLS -->
-        <article class="ilp-tour-card">
+        <article class="ilp-tour-card" data-type="day" data-days="1" data-price="">
           <div class="ilp-carousel-container" id="carousel-t6">
             <span class="ilp-tour-badge">Full-Day</span>
             <button class="ilp-carousel-btn prev" onclick="moveSlide('carousel-t6', -1)">❮</button>
@@ -1317,7 +1350,7 @@ margin-top:-100px
         </article>
 
         <!-- TOUR 7: AIT BEN HADDOU -->
-        <article class="ilp-tour-card">
+        <article class="ilp-tour-card" data-type="day" data-days="1" data-price="">
           <div class="ilp-carousel-container" id="carousel-t7">
             <span class="ilp-tour-badge">Full-Day</span>
             <button class="ilp-carousel-btn prev" onclick="moveSlide('carousel-t7', -1)">❮</button>
@@ -1396,7 +1429,7 @@ margin-top:-100px
         </article>
 
         <!-- TOUR 8: MERZOUGA SAHARA -->
-        <article class="ilp-tour-card">
+        <article class="ilp-tour-card" data-type="day" data-days="1" data-price="">
           <div class="ilp-carousel-container" id="carousel-t8">
             <span class="ilp-tour-badge">3 Days / 2 Nights</span>
             <button class="ilp-carousel-btn prev" onclick="moveSlide('carousel-t8', -1)">❮</button>
@@ -1855,7 +1888,7 @@ function moveSlide(carouselId, direction) {
     <div class="ilp-tours-grid">
 
       <!-- EXCURSION 1 -->
-      <article class="ilp-tour-card" data-tour-url="https://bwidra6.github.io/mouradkhbouba/ourika-valley-setti-fatma-waterfalls/">
+      <article class="ilp-tour-card" data-type="day" data-days="1" data-price="" data-tour-url="https://bwidra6.github.io/mouradkhbouba/ourika-valley-setti-fatma-waterfalls/">
         <div class="ilp-tour-thumb">
           <img decoding="async" src="../wp-content/uploads/2026/10/ourikaa-Valley-high-atlas-mountains.jpeg" alt="Ourika Valley & Setti Fatma Waterfalls Day Trip">
         </div>
@@ -1876,7 +1909,7 @@ function moveSlide(carouselId, direction) {
       </article>
 
       <!-- EXCURSION 2 -->
-      <article class="ilp-tour-card" data-tour-url="https://bwidra6.github.io/mouradkhbouba/ouzoud-waterfalls-guided-excursion/">
+      <article class="ilp-tour-card" data-type="day" data-days="1" data-price="" data-tour-url="https://bwidra6.github.io/mouradkhbouba/ouzoud-waterfalls-guided-excursion/">
         <div class="ilp-tour-thumb">
           <img decoding="async" src="../wp-content/uploads/2026/10/ouzzoud-waterfall-marakkech.jpeg" alt="Ouzoud Waterfalls Guided Day Trip">
         </div>
@@ -1897,7 +1930,7 @@ function moveSlide(carouselId, direction) {
       </article>
 
       <!-- EXCURSION 3 -->
-      <article class="ilp-tour-card" data-tour-url="https://bwidra6.github.io/mouradkhbouba/essaouira-coastal-medina-day-trip/">
+      <article class="ilp-tour-card" data-type="day" data-days="1" data-price="" data-tour-url="https://bwidra6.github.io/mouradkhbouba/essaouira-coastal-medina-day-trip/">
         <div class="ilp-tour-thumb">
           <img decoding="async" src="../wp-content/uploads/2026/10/essaouira-morocco_-castle.webp" alt="Essaouira Coastal Medina Day Trip">
         </div>
@@ -1918,7 +1951,7 @@ function moveSlide(carouselId, direction) {
       </article>
 
       <!-- EXCURSION 4 -->
-      <article class="ilp-tour-card" data-tour-url="https://bwidra6.github.io/mouradkhbouba/ait-ben-haddou-ouarzazate-day-tour/">
+      <article class="ilp-tour-card" data-type="day" data-days="1" data-price="" data-tour-url="https://bwidra6.github.io/mouradkhbouba/ait-ben-haddou-ouarzazate-day-tour/">
         <div class="ilp-tour-thumb">
           <img decoding="async" src="../wp-content/uploads/2026/10/dromadaire-ait-benhadou.jpg" alt="Ait Ben Haddou & Ouarzazate Day Tour">
         </div>
@@ -1939,7 +1972,7 @@ function moveSlide(carouselId, direction) {
       </article>
 
       <!-- EXCURSION 5 -->
-      <article class="ilp-tour-card" data-tour-url="https://bwidra6.github.io/mouradkhbouba/imlil-three-atlas-valleys-day-trip/">
+      <article class="ilp-tour-card" data-type="day" data-days="1" data-price="" data-tour-url="https://bwidra6.github.io/mouradkhbouba/imlil-three-atlas-valleys-day-trip/">
         <div class="ilp-tour-thumb">
           <img decoding="async" src="../wp-content/uploads/2026/11/imlili-village.jpg" alt="Imlil & Three Atlas Valleys Day Trip">
         </div>
@@ -1960,7 +1993,7 @@ function moveSlide(carouselId, direction) {
       </article>
 
       <!-- EXCURSION 6 -->
-      <article class="ilp-tour-card" data-tour-url="https://bwidra6.github.io/mouradkhbouba/agafay-desert-sunset-dinner/">
+      <article class="ilp-tour-card" data-type="day" data-days="1" data-price="" data-tour-url="https://bwidra6.github.io/mouradkhbouba/agafay-desert-sunset-dinner/">
         <div class="ilp-tour-thumb">
           <img decoding="async" src="../wp-content/uploads/2026/10/the-agafay-balade-promenade.png" alt="Agafay Desert Sunset, Camel Ride & Dinner">
         </div>
@@ -1981,7 +2014,7 @@ function moveSlide(carouselId, direction) {
       </article>
 
       <!-- EXCURSION 7 -->
-      <article class="ilp-tour-card" data-tour-url="https://bwidra6.github.io/mouradkhbouba/casablanca-day-trip-from-marrakech/">
+      <article class="ilp-tour-card" data-type="day" data-days="1" data-price="" data-tour-url="https://bwidra6.github.io/mouradkhbouba/casablanca-day-trip-from-marrakech/">
         <div class="ilp-tour-thumb">
           <img decoding="async" src="../wp-content/uploads/2026/11/Casablanca-Hassan.jpg" alt="Casablanca Day Trip from Marrakech">
         </div>
@@ -2002,7 +2035,7 @@ function moveSlide(carouselId, direction) {
       </article>
 
       <!-- EXCURSION 8 -->
-      <article class="ilp-tour-card" data-tour-url="https://bwidra6.github.io/mouradkhbouba/moroccan-cooking-class-in-marrakech-2/">
+      <article class="ilp-tour-card" data-type="day" data-days="1" data-price="" data-tour-url="https://bwidra6.github.io/mouradkhbouba/moroccan-cooking-class-in-marrakech-2/">
         <div class="ilp-tour-thumb">
           <img decoding="async" src="../wp-content/uploads/2026/11/tajine-moroco.jpg" alt="Moroccan Cooking Class in Marrakech">
         </div>
@@ -2978,6 +3011,89 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
   });
   var btn = document.querySelector('.gb_toggle');
   if (btn) btn.innerHTML = '<span class="ilp-burger" aria-hidden="true"><span></span><span></span><span></span></span><span class="ilp-menu-label">Menu</span>';
+})();
+</script>
+
+
+<script>
+/* Category-page trip filters — type / duration / price (AND across groups).
+   Works on .ilp-tour-card and .ilp-mk-card. While a filter is active,
+   paginated pages (.ilp-page-content) are all shown and the pagination
+   controls are hidden; clearing restores the page that was active. */
+(function () {
+  var state = { type: 'all', dur: 'all', price: 'all' };
+  var cards = Array.prototype.slice.call(
+    document.querySelectorAll('.ilp-tour-card, .ilp-mk-card'));
+  var countEl = document.getElementById('ilpFilterCount');
+  var clearBtn = document.getElementById('ilpFilterClear');
+  var emptyEl = document.getElementById('ilpFilterEmpty');
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.ilp-page-content'));
+  var pager = document.querySelector('.ilp-pagination-wrap');
+  var activePage = 1;
+  var activeBtn = document.querySelector('.ilp-page-btn.active');
+  if (activeBtn) {
+    var m = /ilp-btn-p(\d+)/.exec(activeBtn.id || '');
+    if (m) activePage = parseInt(m[1], 10);
+  }
+  function durBucket(days) {
+    if (days === '' || days === null) return null;
+    days = parseInt(days, 10);
+    if (days <= 1) return '1';
+    if (days <= 3) return '2-3';
+    if (days <= 5) return '4-5';
+    return '6+';
+  }
+  function priceBucket(price) {
+    if (price === '' || price === null) return 'request';
+    price = parseInt(price, 10);
+    if (price < 100) return 'u100';
+    if (price < 300) return '100-299';
+    if (price < 500) return '300-499';
+    return '500+';
+  }
+  function apply() {
+    var shown = 0;
+    var anyActive = state.type !== 'all' || state.dur !== 'all' || state.price !== 'all';
+    cards.forEach(function (card) {
+      var ok = true;
+      if (state.type !== 'all' && card.dataset.type !== state.type) ok = false;
+      if (ok && state.dur !== 'all' && durBucket(card.dataset.days) !== state.dur) ok = false;
+      if (ok && state.price !== 'all' && priceBucket(card.dataset.price) !== state.price) ok = false;
+      card.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    if (pages.length) {
+      if (anyActive) {
+        pages.forEach(function (p) { p.style.display = 'block'; });
+        if (pager) pager.style.display = 'none';
+      } else {
+        pages.forEach(function (p, i) { p.style.display = (i + 1 === activePage) ? 'block' : 'none'; });
+        if (pager) pager.style.display = '';
+      }
+    }
+    countEl.textContent = 'Showing ' + shown + ' of ' + cards.length + ' trips';
+    emptyEl.hidden = shown !== 0;
+    clearBtn.hidden = !anyActive;
+  }
+  document.querySelectorAll('#ilpFilters .ilp-filter-group').forEach(function (group) {
+    group.addEventListener('click', function (e) {
+      var pill = e.target.closest('.ilp-filter-pill');
+      if (!pill) return;
+      state[group.dataset.filter] = pill.dataset.value;
+      group.querySelectorAll('.ilp-filter-pill').forEach(function (p) {
+        p.classList.toggle('is-active', p === pill);
+      });
+      apply();
+    });
+  });
+  clearBtn.addEventListener('click', function () {
+    state = { type: 'all', dur: 'all', price: 'all' };
+    document.querySelectorAll('#ilpFilters .ilp-filter-pill').forEach(function (p) {
+      p.classList.toggle('is-active', p.dataset.value === 'all');
+    });
+    apply();
+  });
+  apply();
 })();
 </script>
 

@@ -2348,3 +2348,88 @@ h2.entry-title a:hover {
 .ilp-mk-page h1 {
   color: #FFFFFF !important;
 }
+
+/* V6 — TRIP FILTERS (shared by /tours/ and the category pages) */
+.ilp-filters {
+  background: #161816;
+  border: 1px solid rgba(201,162,39,.35);
+  border-radius: 16px;
+  padding: 20px 22px;
+  margin: 0 auto 8px;
+  max-width: 1180px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+.ilp-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.ilp-filter-group:last-of-type { border-bottom: none; }
+.ilp-filter-label {
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #C9A227;
+  min-width: 74px;
+}
+.ilp-filter-pill {
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(237,237,230,.85);
+  background: #1D201D;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 999px;
+  padding: 8px 15px;
+  cursor: pointer;
+  line-height: 1;
+  transition: background .25s ease, color .25s ease, border-color .25s ease;
+}
+.ilp-filter-pill:hover { border-color: #C9A227; color: #fff; }
+.ilp-filter-pill.is-active {
+  background: #C9A227;
+  border-color: #C9A227;
+  color: #141715;
+  font-weight: 700;
+}
+.ilp-filter-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 12px;
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  color: rgba(237,237,230,.62);
+}
+.ilp-filter-clear {
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #E3C565;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+.ilp-filter-empty {
+  font-family: 'Jost', sans-serif;
+  font-size: 16px;
+  color: rgba(237,237,230,.75);
+  background: #161816;
+  border: 1px solid rgba(201,162,39,.35);
+  border-radius: 14px;
+  padding: 26px;
+  text-align: center;
+  margin: 18px auto;
+  max-width: 1180px;
+}
+@media (max-width: 640px) {
+  .ilp-filter-label { min-width: 0; width: 100%; margin-bottom: 2px; }
+  .ilp-filters { padding: 16px; }
+}
