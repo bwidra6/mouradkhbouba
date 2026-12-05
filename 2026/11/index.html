@@ -57,7 +57,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <link rel='stylesheet' id='dashicons-css' href='../../wp-includes/css/dashicons.min.css' media='all' />
 <link rel='stylesheet' id='bootstrap-style-css' href='../../wp-content/themes/tour-travel-package/css/bootstrap.css' media='all' />
 <link rel='stylesheet' id='tour-travel-package-style-css' href='../../wp-content/themes/tour-travel-package/style.css' media='all' />
-<link rel='stylesheet' id='ilp-redesign-dark-css' href='../../wp-content/themes/tour-travel-package/redesign-dark.css?v=3' media='all' />
+<link rel='stylesheet' id='ilp-redesign-dark-css' href='../../wp-content/themes/tour-travel-package/redesign-dark.css?v=4' media='all' />
 <style id="tour-travel-package-style-inline-css">
 :root {--primary-color: #C9A227!important;}.site-footer{text-align: center !important;}
 	@media screen and (max-width:575px) {
@@ -215,7 +215,6 @@ margin-top:-100px
 	<li id="menu-item-138" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-138"><a href="../../fes-excursions/index.html">fes excursions</a></li>
 </ul>
 </li>
-<li id="menu-item-88" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-88"><a href="../../about-us-2/index.html">about us</a></li>
 <li id="menu-item-65" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-65"><a href="../../contact/index.html">contact</a></li>
 <li id="menu-item-160" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-160"><a href="../../blog/index.html">blog</a></li>
 </ul></div>								<a href="javascript:void(0)" class="closebtn gb_menu" onclick="tour_travel_package_gb_Menu_close()">x<span class="screen-reader-text">Close Menu</span></a>
@@ -971,8 +970,7 @@ footer:not(.ilp-footer),
           <li><a href="../../agadir-excursions/index.html">Agadir Excursions</a></li>
           <li><a href="../../tangier-excursions/index.html">Tangier Excursions</a></li>
           <li><a href="../../fes-excursions/index.html">Fes Excursions</a></li>
-          <li><a href="../../about-us/index.html">About Us</a></li>
-        </ul>
+          </ul>
       </div>
 
       <!-- COLUMN 4: CONTACT & LOGOS -->
@@ -1193,12 +1191,13 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 </script>
 
 <script>
-/* Luxury left drawer menu — builds styles, overlay, brand + footer, behaviour */
+/* Luxury right drawer menu — builds styles, overlay, brand + footer, behaviour */
 (function () {
   var st = document.createElement('style');
   st.textContent = `/* Luxury drawer menu — hidden above 1000px (desktop keeps the horizontal nav) */
 .ilp-drawer-brand, .ilp-drawer-footer, .ilp-menu-overlay { display: none; }
 @media only screen and (max-width:1000px) {
+  .toggle-menu { text-align: right !important; padding-right: 14px !important; }
   .toggle-menu button.gb_toggle {
     background: transparent !important;
     border: 1px solid rgba(201,162,39,.65) !important;
@@ -1227,15 +1226,15 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
   body.ilp-menu-open .ilp-burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); width: 20px; }
   .side_gb_nav {
     position: fixed !important;
-    top: 0 !important; left: 0 !important; right: auto !important; bottom: 0 !important;
+    top: 0 !important; right: 0 !important; left: auto !important; bottom: 0 !important;
     width: min(340px, 88vw) !important;
     height: 100vh !important; height: 100dvh !important;
     max-height: none !important;
     padding: 0 !important;
-    background: linear-gradient(165deg, #191b18 0%, #141715 55%, #0f110f 100%) !important;
-    border-right: 1px solid rgba(201,162,39,.4) !important;
-    box-shadow: 24px 0 70px rgba(0,0,0,.6) !important;
-    transform: translateX(-106%) !important;
+    background: linear-gradient(195deg, #191b18 0%, #141715 55%, #0f110f 100%) !important;
+    border-left: 1px solid rgba(201,162,39,.4) !important;
+    box-shadow: -24px 0 70px rgba(0,0,0,.6) !important;
+    transform: translateX(106%) !important;
     visibility: hidden !important;
     transition: transform .55s cubic-bezier(.22,1,.36,1), visibility 0s linear .55s !important;
     overflow-y: auto !important; overflow-x: hidden !important;
@@ -1256,7 +1255,7 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
     z-index: 9999998 !important;
   }
   body.ilp-menu-open .ilp-menu-overlay { opacity: 1 !important; pointer-events: auto !important; }
-  .ilp-drawer-brand { display: block; padding: 32px 28px 22px; border-bottom: 1px solid rgba(201,162,39,.28); margin-bottom: 10px; }
+  .ilp-drawer-brand { display: block; padding: 32px 28px 22px; border-bottom: 1px solid rgba(201,162,39,.28); margin-bottom: 10px; text-align: right; }
   .ilp-drawer-brand-name { font-family: 'Playfair Display', serif !important; font-size: 27px !important; font-weight: 700 !important; color: #fff !important; line-height: 1.15 !important; }
   .ilp-drawer-brand-name em { color: #C9A227 !important; font-style: normal !important; }
   .ilp-drawer-brand-sub { margin-top: 8px; font-family: 'Jost', sans-serif !important; font-size: 10px !important; letter-spacing: .34em !important; color: rgba(255,255,255,.55) !important; text-transform: uppercase !important; }
@@ -1266,37 +1265,37 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
     color: rgba(255,255,255,.93) !important;
     font-family: 'Jost', sans-serif !important;
     font-size: 17px !important; font-weight: 500 !important; letter-spacing: .05em !important;
-    padding: 13px 4px 13px 14px !important;
+    padding: 13px 14px 13px 4px !important;
     border: none !important; border-bottom: 1px solid rgba(255,255,255,.08) !important;
-    border-left: 3px solid transparent !important;
+    border-right: 3px solid transparent !important;
     background: none !important;
-    transition: color .3s ease, padding-left .3s ease, border-left-color .3s ease !important;
+    text-align: right !important;
+    transition: color .3s ease, padding-right .3s ease, border-right-color .3s ease !important;
   }
   .side_gb_nav .gb_nav_menu li a:hover,
   .side_gb_nav .gb_nav_menu li.current-menu-item > a,
   .side_gb_nav .gb_nav_menu li.current_page_item > a,
   .side_gb_nav .gb_nav_menu li.current_page_ancestor > a {
-    color: #C9A227 !important; padding-left: 20px !important; border-left-color: #C9A227 !important;
+    color: #C9A227 !important; padding-right: 20px !important; border-right-color: #C9A227 !important;
   }
-  .side_gb_nav .gb_nav_menu ul.sub-menu { position: static !important; width: 100% !important; background: none !important; border: none !important; padding: 2px 0 8px 16px !important; }
+  .side_gb_nav .gb_nav_menu ul.sub-menu { position: static !important; width: 100% !important; background: none !important; border: none !important; padding: 2px 16px 8px 0 !important; }
   .side_gb_nav .gb_nav_menu ul.sub-menu li a {
     font-size: 15px !important; color: rgba(255,255,255,.66) !important;
-    padding: 9px 4px 9px 14px !important; border-bottom: none !important;
+    padding: 9px 14px 9px 4px !important; border-bottom: none !important;
   }
-  .side_gb_nav .gb_nav_menu ul.sub-menu li a::before { content: '—' !important; color: #C9A227 !important; margin-right: 9px !important; padding-right: 0 !important; }
-  .side_gb_nav .gb_nav_menu ul.sub-menu li a:hover { color: #C9A227 !important; padding-left: 20px !important; }
-  .side_gb_nav #menu-menu-1 > li { opacity: 0; transform: translateX(-18px); transition: opacity .4s ease, transform .45s cubic-bezier(.22,1,.36,1); }
+  .side_gb_nav .gb_nav_menu ul.sub-menu li a::after { content: '—' !important; color: #C9A227 !important; margin-left: 9px !important; padding-left: 0 !important; }
+  .side_gb_nav .gb_nav_menu ul.sub-menu li a:hover { color: #C9A227 !important; padding-right: 20px !important; }
+  .side_gb_nav #menu-menu-1 > li { opacity: 0; transform: translateX(18px); transition: opacity .4s ease, transform .45s cubic-bezier(.22,1,.36,1); }
   .side_gb_nav.show #menu-menu-1 > li { opacity: 1; transform: translateX(0); }
   .side_gb_nav.show #menu-menu-1 > li:nth-child(1) { transition-delay: .10s; }
   .side_gb_nav.show #menu-menu-1 > li:nth-child(2) { transition-delay: .16s; }
   .side_gb_nav.show #menu-menu-1 > li:nth-child(3) { transition-delay: .22s; }
   .side_gb_nav.show #menu-menu-1 > li:nth-child(4) { transition-delay: .28s; }
   .side_gb_nav.show #menu-menu-1 > li:nth-child(5) { transition-delay: .34s; }
-  .side_gb_nav.show #menu-menu-1 > li:nth-child(6) { transition-delay: .40s; }
-  .ilp-drawer-brand, .ilp-drawer-footer { opacity: 0; transform: translateX(-14px); transition: opacity .4s ease .12s, transform .45s cubic-bezier(.22,1,.36,1) .12s; }
+  .ilp-drawer-brand, .ilp-drawer-footer { opacity: 0; transform: translateX(14px); transition: opacity .4s ease .12s, transform .45s cubic-bezier(.22,1,.36,1) .12s; }
   .side_gb_nav.show .ilp-drawer-brand, .side_gb_nav.show .ilp-drawer-footer { opacity: 1; transform: translateX(0); }
   .side_gb_nav .closebtn {
-    position: absolute !important; top: 20px !important; right: 18px !important; left: auto !important;
+    position: absolute !important; top: 20px !important; left: 18px !important; right: auto !important;
     width: 42px !important; height: 42px !important;
     display: flex !important; align-items: center !important; justify-content: center !important;
     border: none !important; border-radius: 50% !important;
@@ -1333,7 +1332,7 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
   nav.insertBefore(brand, nav.firstChild);
   var footer = document.createElement('div');
   footer.className = 'ilp-drawer-footer';
-  footer.innerHTML = '<a class="ilp-drawer-cta" href="../../../tours/index.html">Book a Tour</a>' +
+  footer.innerHTML = '<a class="ilp-drawer-cta" href="../../tours/index.html">Book a Tour</a>' +
     '<a class="ilp-drawer-wa" href="https://wa.me/212697422021">WhatsApp \u00b7 +212 697 422 021</a>' +
     '<a class="ilp-drawer-mail" href="mailto:allalibadr414@gmail.com">allalibadr414@gmail.com</a>';
   nav.appendChild(footer);
