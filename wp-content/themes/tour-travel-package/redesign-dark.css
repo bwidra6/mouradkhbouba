@@ -2285,3 +2285,16 @@ h2.entry-title a:hover {
 .ilp-home .ilp-intro-image img {
   height: auto !important;
 }
+
+/* V4 FIXES — trust icons truly centred in their tiles.
+   The home page's ".ilp-trust-item span { display: block }" (0,1,1)
+   beats ".ilp-trust-icon" (0,1,0), so the icon span lost its
+   inline-flex centring and the SVG sat at the top-left. */
+.ilp-home .ilp-trust-item .ilp-trust-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.ilp-home .ilp-trust-item .ilp-trust-icon svg {
+  display: block !important;
+}
