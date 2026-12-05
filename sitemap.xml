@@ -108,4 +108,6 @@
   <url><loc>https://bwidra6.github.io/mouradkhbouba/tours/</loc></url>
   <url><loc>https://bwidra6.github.io/mouradkhbouba/valley-of-roses-mgoun-river-trail/</loc></url>
   <url><loc>https://bwidra6.github.io/mouradkhbouba/volubilis-moulay-idriss-meknes-day-trip/</loc></url>
+  <url><loc>https://bwidra6.github.io/mouradkhbouba/faq/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bwidra6.github.io/mouradkhbouba/gallery/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
