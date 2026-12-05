@@ -2298,3 +2298,53 @@ h2.entry-title a:hover {
 .ilp-home .ilp-trust-item .ilp-trust-icon svg {
   display: block !important;
 }
+
+/* =========================================================
+   V5 FIXES — category/listing pages (.ilp-tours-page x9,
+   .ilp-mk-page x1) were still light: their scopes were missing
+   from the Section 10 variable flip, so the page bg stayed
+   cream (#FAF6EF) and the cards stayed white.
+   ========================================================= */
+.ilp-tours-page,
+.ilp-mk-page {
+  --orange: #C9A227 !important;
+  --orange-hover: #E3C565 !important;
+  --dark: #141715 !important;
+  --bg-blue: #0D0E0D !important;
+  --card-bg: #161816 !important;
+  --text-main: #EDEDE6 !important;
+  --text-muted: rgba(237, 237, 230, 0.62) !important;
+  --border-color: rgba(255, 255, 255, 0.09) !important;
+  --line-color: rgba(255, 255, 255, 0.09) !important;
+  --dark-elevated: #1D201D !important;
+}
+/* Hardcoded light colours the variable flip cannot reach. */
+.ilp-tours-page .ilp-tour-duration-box {
+  background: #1D201D !important;
+  border-color: rgba(201, 162, 39, 0.35) !important;
+}
+.ilp-tours-page .ilp-tour-footer {
+  border-top-color: rgba(255, 255, 255, 0.09) !important;
+}
+.ilp-tours-page .ilp-tour-details-btn,
+.ilp-mk-page .ilp-mk-details-btn {
+  color: #141715 !important;
+}
+.ilp-tours-page .ilp-tour-badge {
+  color: #141715 !important;
+}
+.ilp-mk-page .ilp-mk-price {
+  color: #FFFFFF !important;
+}
+.ilp-mk-page .ilp-mk-duration-box {
+  border-color: rgba(201, 162, 39, 0.35) !important;
+}
+.ilp-tours-page .ilp-tour-card h2,
+.ilp-tours-page .ilp-tour-card h3,
+.ilp-mk-page .ilp-mk-card h2 {
+  color: #FFFFFF !important;
+}
+.ilp-tours-page h1,
+.ilp-mk-page h1 {
+  color: #FFFFFF !important;
+}
