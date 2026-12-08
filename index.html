@@ -310,6 +310,7 @@ body h1, body h2, body h3, body h4, body h5, body h6 {
 					<section class="ilt-single-video">
 
   <video autoplay muted loop playsinline poster="wp-content/uploads/2026/10/WhatsApp-Image-2026-09-28-at-5.45.54-PM-5.jpeg">
+    <source src="wp-content/uploads/2026/09/hero-portrait-30s.mp4" media="(max-width: 768px)" type="video/mp4">
     <source src="wp-content/uploads/2026/09/WhatsApp-Video-2026-09-12-at-5.01.24-PM.mp4" type="video/mp4">
     Your browser does not support the video tag.
   </video>
@@ -350,7 +351,7 @@ body h1, body h2, body h3, body h4, body h5, body h6 {
 .ilt-single-video video {
     position: absolute;
 
-    top: 38;
+    top: 0;
     left: 0;
 
     width: 100% !important;
@@ -462,7 +463,9 @@ body h1, body h2, body h3, body h4, body h5, body h6 {
 @media (max-width: 768px) {
 
     .ilt-single-video {
-        height: 550px;
+        height: 100vh;
+        height: 100svh;
+        min-height: 550px;
     }
 
     .ilt-video-content {
